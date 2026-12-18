@@ -1,0 +1,2146 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🛍️ 派對球球試衣間 — miso9012 觀眾外觀預覽</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+TC:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: "Inter", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+      background: radial-gradient(circle at 18% 12%, #1e1b4b 0%, #0f172a 48%, #020617 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      box-shadow: 0 12px 32px rgba(2, 6, 23, 0.45);
+    }
+    .item-card {
+      transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .item-card:hover {
+      transform: translateY(-2px);
+    }
+    .item-card.is-active {
+      border-color: #fcd34d;
+      background: rgba(120, 53, 15, 0.34);
+      box-shadow: 0 0 0 2px rgba(252, 211, 77, 0.45), 0 8px 20px rgba(245, 158, 11, 0.18);
+    }
+    .swatch-btn.is-active {
+      box-shadow: 0 0 0 2px #0f172a, 0 0 0 4px #fcd34d;
+      transform: scale(1.1);
+    }
+    .tab-btn.is-active {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #ffffff;
+      border-color: rgba(196, 181, 253, 0.6);
+    }
+    #toast-bar {
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-violet-500/40 selection:text-white">
+  <div class="max-w-6xl mx-auto px-4 py-5 sm:py-7">
+    <!-- Top Header -->
+    <header class="flex flex-wrap items-center justify-between gap-3 mb-5">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center text-2xl shadow-lg shadow-violet-900/40">🛍️</div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">派對球球試衣間</h1>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-violet-500/20 text-violet-200 border border-violet-400/30">Twitch 互動外觀預覽</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 mt-0.5">自由混搭頭部、身體與外圈光環，滿意後一鍵複製聊天室購買指令！</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btn-random" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-violet-600 hover:bg-violet-500 text-white transition cursor-pointer shadow-md shadow-violet-950/50">🎲 隨機穿搭</button>
+        <button id="btn-clear" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">↺ 清空</button>
+        <button id="btn-share" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40 transition cursor-pointer">🔗 分享穿搭</button>
+      </div>
+    </header>
+
+    <!-- Main 2-Column Responsive Layout -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <!-- Left Sticky Preview Studio -->
+      <section class="lg:col-span-5 lg:sticky lg:top-5 space-y-4">
+        <div class="glass-card rounded-3xl p-4 sm:p-5">
+          <!-- Backdrop Switcher + Stage Canvas -->
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">即時動態試穿台</span>
+            <div class="flex items-center gap-1 bg-slate-900/90 p-1 rounded-xl border border-slate-800" id="bg-switcher">
+              <button type="button" data-bg="night" class="bg-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white cursor-pointer transition">🌙 夜空</button>
+              <button type="button" data-bg="meadow" class="bg-btn px-2.5 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-white cursor-pointer transition">🌿 草地</button>
+              <button type="button" data-bg="light" class="bg-btn px-2.5 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-white cursor-pointer transition">☀️ 淺色</button>
+            </div>
+          </div>
+
+          <div class="relative rounded-2xl overflow-hidden border border-slate-700/70 bg-slate-950 aspect-[11/9] w-full">
+            <canvas id="preview-canvas" width="440" height="360" class="w-full h-full block"></canvas>
+          </div>
+
+          <!-- Personalization Controls -->
+          <div class="mt-4 space-y-3">
+            <!-- Name & Avatar Upload Row -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label for="viewer-name-input" class="block text-[11px] font-bold text-slate-400 mb-1">預覽名牌名稱</label>
+                <input id="viewer-name-input" type="text" maxlength="20" value="觀眾球球" placeholder="輸入你的 Twitch ID"
+                  class="w-full px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-violet-400" />
+              </div>
+              <div>
+                <span class="block text-[11px] font-bold text-slate-400 mb-1">球體外觀模式</span>
+                <div class="grid grid-cols-3 gap-1">
+                  <button id="mode-color" type="button" class="mode-btn px-2 py-2 rounded-xl text-xs font-bold bg-violet-600 text-white cursor-pointer transition">🎨 純色</button>
+                  <button id="mode-mock" type="button" class="mode-btn px-2 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer transition">🖼️ 模擬</button>
+                  <label for="avatar-file-input" id="mode-upload-lbl" class="mode-btn px-2 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer transition text-center block">📷 上傳</label>
+                  <input id="avatar-file-input" type="file" accept="image/*" class="hidden" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Color Swatches -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[11px] font-bold text-slate-400">球體顏色 / 頭貼外框色</span>
+                <span id="avatar-hint" class="text-[11px] text-slate-500">可上傳自己的 Twitch 頭貼測試效果</span>
+              </div>
+              <div id="color-swatches" class="flex flex-wrap items-center gap-2"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Equipped Outfit & Twitch Command Card -->
+        <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
+              <span>📋 目前穿搭與聊天室指令</span>
+            </h2>
+            <span id="total-cost-badge" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-500/20 text-amber-300 border border-amber-400/35">合計 850 🪙</span>
+          </div>
+
+          <div id="equipped-summary" class="space-y-2"></div>
+
+          <button id="btn-copy-all" type="button" class="w-full py-2.5 px-4 rounded-xl text-sm font-extrabold bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 transition cursor-pointer shadow-lg shadow-emerald-950/40">
+            📋 一鍵複製這套穿搭的購買指令
+          </button>
+
+          <!-- Quick Utility Commands -->
+          <div class="pt-2 border-t border-slate-800/90">
+            <div class="text-[11px] font-bold text-slate-400 mb-1.5">常用查詢與卸除指令（點擊即可複製）</div>
+            <div class="flex flex-wrap gap-1.5" id="quick-cmds">
+              <button type="button" data-copy="!錢包" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800/90 hover:bg-slate-700 text-amber-300 border border-slate-700/80 cursor-pointer transition">!錢包</button>
+              <button type="button" data-copy="!脫帽" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 cursor-pointer transition">!脫帽</button>
+              <button type="button" data-copy="!脫衣" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 cursor-pointer transition">!脫衣</button>
+              <button type="button" data-copy="!無光環" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 cursor-pointer transition">!無光環</button>
+              <button type="button" data-copy="!全脫" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800/90 hover:bg-slate-700 text-rose-300 border border-slate-700/80 cursor-pointer transition">!全脫</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Wardrobe Catalog -->
+      <section class="lg:col-span-7 space-y-4">
+        <!-- Category Filter Tabs -->
+        <div class="glass-card rounded-2xl p-2 flex flex-wrap items-center gap-1.5" id="category-tabs">
+          <button type="button" data-tab="all" class="tab-btn is-active flex-1 min-w-[74px] py-2 px-3 rounded-xl text-xs sm:text-sm font-bold border border-transparent cursor-pointer transition">全部 (24)</button>
+          <button type="button" data-tab="hat" class="tab-btn flex-1 min-w-[74px] py-2 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-800/80 border border-transparent cursor-pointer transition">👑 頭部 (11)</button>
+          <button type="button" data-tab="body" class="tab-btn flex-1 min-w-[74px] py-2 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-800/80 border border-transparent cursor-pointer transition">🧣 身體 (5)</button>
+          <button type="button" data-tab="trail" class="tab-btn flex-1 min-w-[74px] py-2 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-800/80 border border-transparent cursor-pointer transition">✨ 光環 (8)</button>
+        </div>
+
+        <!-- Hats Section -->
+        <div id="sec-hat" class="glass-card rounded-3xl p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-base font-extrabold text-white flex items-center gap-2">
+              <span>👑 頭部造型</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300">統一 250 🪙</span>
+            </h2>
+            <button type="button" data-clear-slot="hat" class="text-xs font-bold text-slate-400 hover:text-rose-300 cursor-pointer transition">卸除頭部</button>
+          </div>
+          <div id="grid-hat" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <!-- Bodies Section -->
+        <div id="sec-body" class="glass-card rounded-3xl p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-base font-extrabold text-white flex items-center gap-2">
+              <span>🧣 身體造型</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300">統一 250 🪙</span>
+            </h2>
+            <button type="button" data-clear-slot="body" class="text-xs font-bold text-slate-400 hover:text-rose-300 cursor-pointer transition">卸除身體</button>
+          </div>
+          <div id="grid-body" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <!-- Trails Section -->
+        <div id="sec-trail" class="glass-card rounded-3xl p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-base font-extrabold text-white flex items-center gap-2">
+              <span>✨ 外圈光環</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-violet-500/20 text-violet-300">統一 350 🪙</span>
+            </h2>
+            <button type="button" data-clear-slot="trail" class="text-xs font-bold text-slate-400 hover:text-rose-300 cursor-pointer transition">卸除光環</button>
+          </div>
+          <div id="grid-trail" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mt-8 text-center text-xs text-slate-500">
+      派對球球外觀試衣間 · 所有頭飾、身體與光環皆與實況互動遊戲盒 100% 同步繪製
+    </footer>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-bar" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-slate-900/95 border border-emerald-400/50 text-emerald-200 text-sm font-bold shadow-2xl opacity-0 pointer-events-none translate-y-2">
+    已複製到剪貼簿！
+  </div>
+
+  <script>
+    (() => {
+      const PALETTE = [
+        '#f43f5e', '#38bdf8', '#a855f7', '#10b981', '#f59e0b',
+        '#ec4899', '#6366f1', '#14b8a6', '#fb7185', '#eab308'
+      ];
+
+      // Emoji fallback helper (used only by legacy getHatSprite if needed)
+      const emojiCache = {};
+      function getEmojiSprite(ch, size) {
+        const key = ch + '|' + size;
+        if (emojiCache[key]) return emojiCache[key];
+        const c = document.createElement('canvas');
+        c.width = size * 2; c.height = size * 2;
+        const g = c.getContext('2d');
+        g.font = `${size}px "Segoe UI Emoji", "Apple Color Emoji", sans-serif`;
+        g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.fillText(ch, size, size);
+        emojiCache[key] = c;
+        return c;
+      }
+
+      const SHOP_HATS = [
+        { id: 'crown',     icon: '👑', name: '王者皇冠',   price: 250, cmds: ['!買皇冠', '!戴皇冠', '!皇冠'] },
+        { id: 'halo',      icon: '😇', name: '天使光環',   price: 250, cmds: ['!買光環', '!戴光環', '!光環'] },
+        { id: 'ribbon',    icon: '🎀', name: '粉嫩蝴蝶結', price: 250, cmds: ['!買蝴蝶結', '!戴蝴蝶結', '!蝴蝶結'] },
+        { id: 'flower',    icon: '🌸', name: '櫻花髮飾',   price: 250, cmds: ['!買花', '!戴花', '!花'] },
+        { id: 'wizard',    icon: '🎩', name: '星空巫師帽', price: 250, cmds: ['!買巫師帽', '!戴巫師帽', '!巫師帽'] },
+        { id: 'headphone', icon: '🎧', name: '電競耳機',   price: 250, cmds: ['!買耳機', '!戴耳機', '!耳機'] },
+        { id: 'catears',   icon: '🐱', name: '軟萌貓耳',   price: 250, cmds: ['!買貓耳', '!戴貓耳', '!貓耳'] },
+        { id: 'fox',       icon: '🦊', name: '靈狐耳朵',   price: 250, cmds: ['!買狐狸', '!戴狐狸', '!狐狸'] },
+        { id: 'devil',     icon: '😈', name: '小惡魔角',   price: 250, cmds: ['!買惡魔', '!戴惡魔', '!惡魔'] },
+        { id: 'sprout',    icon: '🌱', name: '元氣草苗',   price: 250, cmds: ['!買草苗', '!戴草苗', '!草苗'] },
+        { id: 'cap',       icon: '🧢', name: '潮流棒球帽', price: 250, cmds: ['!買棒球帽', '!戴棒球帽', '!棒球帽'] }
+      ];
+
+      const SHOP_BODIES = [
+        { id: 'scarf',     icon: '🧣', name: '經典紅圍巾', price: 250, cmds: ['!買圍巾', '!穿圍巾', '!圍巾'] },
+        { id: 'angelwing', icon: '🪽', name: '天使翅膀', price: 250, cmds: ['!買翅膀', '!穿翅膀', '!翅膀'] },
+        { id: 'devilwing', icon: '🦇', name: '惡魔翅膀', price: 250, cmds: ['!買惡魔翅', '!穿惡魔翅', '!惡魔翅'] },
+        { id: 'bowtie',    icon: '👔', name: '紳士領結', price: 250, cmds: ['!買領結', '!穿領結', '!領結'] },
+        { id: 'cape',      icon: '🦸', name: '英雄披風', price: 250, cmds: ['!買披風', '!穿披風', '!披風'] }
+      ];
+
+      const SHOP_TRAILS = [
+        { id: 'star',      icon: '✨', name: '星塵光環', price: 350, cmds: ['!買星塵', '!用星塵', '!星塵'] },
+        { id: 'sakura',    icon: '🌸', name: '櫻花光環', price: 350, cmds: ['!買櫻花', '!用櫻花', '!櫻花'] },
+        { id: 'fire',      icon: '🔥', name: '火焰光環', price: 350, cmds: ['!買火焰', '!用火焰', '!火焰'] },
+        { id: 'lightning', icon: '⚡', name: '閃電光環', price: 350, cmds: ['!買閃電', '!用閃電', '!閃電'] },
+        { id: 'rainbow',   icon: '🌈', name: '彩虹光環', price: 350, cmds: ['!買彩虹', '!用彩虹', '!彩虹'] },
+        { id: 'ice',       icon: '❄️', name: '冰晶光環', price: 350, cmds: ['!買冰晶', '!用冰晶', '!冰晶'] },
+        { id: 'bubble',    icon: '🫧', name: '泡泡光環', price: 350, cmds: ['!買泡泡', '!用泡泡', '!泡泡'] },
+        { id: 'heart',     icon: '💖', name: '愛心光環', price: 350, cmds: ['!買愛心', '!用愛心', '!愛心'] }
+      ];
+
+      const HAT_LEGACY_MAP = {
+        '👑': 'crown', '😇': 'halo', '🎀': 'ribbon',
+        '🌸': 'flower', '🎩': 'wizard', '🎧': 'headphone', '🐱': 'catears',
+        '🦊': 'fox', '😈': 'devil', '🌱': 'sprout', '🧢': 'cap'
+      };
+      const hatVectorCache = {};
+      function getHatVectorSprite(hatKey) {
+        if (!hatKey) return null;
+        const id = HAT_LEGACY_MAP[hatKey] || hatKey;
+        if (hatVectorCache[id]) return hatVectorCache[id];
+
+        const sz = 160, cx = 80, cy = 96, R = 44;
+        const oc = document.createElement('canvas');
+        oc.width = sz; oc.height = sz;
+        const g = oc.getContext('2d');
+        g.lineJoin = 'round';
+        g.lineCap = 'round';
+
+        if (id === 'crown') {
+          // Royal golden crown hugging the top curve of the sphere
+          const baseY = cy - R * 0.86;
+          g.save();
+          const cg = g.createLinearGradient(cx, baseY - 34, cx, baseY + 8);
+          cg.addColorStop(0, '#fef08a');
+          cg.addColorStop(0.45, '#facc15');
+          cg.addColorStop(1, '#ca8a04');
+          g.fillStyle = cg;
+          g.strokeStyle = '#78350f';
+          g.lineWidth = 3;
+          g.beginPath();
+          g.moveTo(cx - 28, baseY + 4);
+          g.lineTo(cx - 32, baseY - 22);
+          g.lineTo(cx - 13, baseY - 10);
+          g.lineTo(cx, baseY - 32);
+          g.lineTo(cx + 13, baseY - 10);
+          g.lineTo(cx + 32, baseY - 22);
+          g.lineTo(cx + 28, baseY + 4);
+          g.quadraticCurveTo(cx, baseY + 13, cx - 28, baseY + 4);
+          g.closePath();
+          g.fill();
+          g.stroke();
+          // Velvet crimson band along curved base
+          g.fillStyle = '#e11d48';
+          g.beginPath();
+          g.moveTo(cx - 25, baseY + 1);
+          g.quadraticCurveTo(cx, baseY + 9, cx + 25, baseY + 1);
+          g.lineTo(cx + 24, baseY - 5);
+          g.quadraticCurveTo(cx, baseY + 3, cx - 24, baseY - 5);
+          g.closePath();
+          g.fill();
+          // Center ruby & side sapphires
+          g.fillStyle = '#fb7185';
+          g.beginPath(); g.arc(cx, baseY - 13, 5.2, 0, Math.PI * 2); g.fill();
+          g.fillStyle = '#38bdf8';
+          g.beginPath(); g.arc(cx - 17, baseY - 6, 3.6, 0, Math.PI * 2); g.arc(cx + 17, baseY - 6, 3.6, 0, Math.PI * 2); g.fill();
+          // Pearl tips
+          g.fillStyle = '#fffbeb';
+          [[cx - 32, baseY - 24], [cx, baseY - 34], [cx + 32, baseY - 24]].forEach(([px, py]) => {
+            g.beginPath(); g.arc(px, py, 4.2, 0, Math.PI * 2); g.fill(); g.stroke();
+          });
+          g.restore();
+        } else if (id === 'halo') {
+          // Floating luminous golden halo hovering cleanly above the sphere
+          const hy = cy - R * 1.24;
+          g.save();
+          // Soft outer halo glow
+          g.strokeStyle = 'rgba(254, 240, 138, 0.42)';
+          g.lineWidth = 12;
+          g.beginPath(); g.ellipse(cx, hy, 28, 9, 0, 0, Math.PI * 2); g.stroke();
+          // Crisp golden ring
+          g.strokeStyle = '#facc15';
+          g.lineWidth = 5.5;
+          g.beginPath(); g.ellipse(cx, hy, 28, 9, 0, 0, Math.PI * 2); g.stroke();
+          g.strokeStyle = '#fefce8';
+          g.lineWidth = 2.2;
+          g.beginPath(); g.ellipse(cx, hy - 0.8, 27, 8, 0, Math.PI * 1.05, Math.PI * 1.95); g.stroke();
+          g.restore();
+        } else if (id === 'ribbon') {
+          // Cute plump pink satin bow tilted snugly on upper-right of the ball
+          g.save();
+          g.translate(cx + 16, cy - R * 0.88);
+          g.rotate(0.28);
+          g.strokeStyle = '#9d174d';
+          g.lineWidth = 2.8;
+          // Ribbon tails
+          g.fillStyle = '#f43f5e';
+          g.beginPath();
+          g.moveTo(-4, 4); g.lineTo(-14, 22); g.lineTo(-4, 18); g.lineTo(1, 5); g.closePath();
+          g.fill(); g.stroke();
+          g.beginPath();
+          g.moveTo(4, 4); g.lineTo(14, 22); g.lineTo(4, 18); g.lineTo(-1, 5); g.closePath();
+          g.fill(); g.stroke();
+          // Left & right plump loops
+          const rg = g.createRadialGradient(0, -4, 3, 0, 0, 26);
+          rg.addColorStop(0, '#fbcfe8');
+          rg.addColorStop(0.55, '#f472b6');
+          rg.addColorStop(1, '#db2777');
+          g.fillStyle = rg;
+          g.beginPath();
+          g.moveTo(0, 0); g.bezierCurveTo(-22, -18, -32, 6, -18, 12); g.bezierCurveTo(-10, 15, -4, 6, 0, 2); g.closePath();
+          g.fill(); g.stroke();
+          g.beginPath();
+          g.moveTo(0, 0); g.bezierCurveTo(22, -18, 32, 6, 18, 12); g.bezierCurveTo(10, 15, 4, 6, 0, 2); g.closePath();
+          g.fill(); g.stroke();
+          // Center knot
+          g.fillStyle = '#fda4af';
+          g.beginPath(); g.ellipse(0, 1, 6.5, 5.5, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+          g.restore();
+        } else if (id === 'flower') {
+          // Delicate sakura blossom + emerald leaves tucked on upper-left of the sphere
+          g.save();
+          g.translate(cx - 18, cy - R * 0.86);
+          g.rotate(-0.26);
+          // Two cute leaves behind blossom
+          g.fillStyle = '#22c55e';
+          g.strokeStyle = '#14532d';
+          g.lineWidth = 2.4;
+          [[-16, 8, -0.5], [16, 10, 0.55]].forEach(([lx, ly, rot]) => {
+            g.save(); g.translate(lx, ly); g.rotate(rot);
+            g.beginPath(); g.ellipse(0, 0, 11, 5.5, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+            g.restore();
+          });
+          // 5 notched sakura petals
+          for (let i = 0; i < 5; i++) {
+            g.save();
+            g.rotate((i * Math.PI * 2) / 5);
+            const pg = g.createLinearGradient(0, -2, 0, -20);
+            pg.addColorStop(0, '#fff1f2');
+            pg.addColorStop(0.6, '#f9a8d4');
+            pg.addColorStop(1, '#f472b6');
+            g.fillStyle = pg;
+            g.strokeStyle = '#be185d';
+            g.lineWidth = 2.2;
+            g.beginPath();
+            g.moveTo(0, 0);
+            g.bezierCurveTo(-9, -6, -9, -18, -2.5, -20);
+            g.lineTo(0, -15.5);
+            g.lineTo(2.5, -20);
+            g.bezierCurveTo(9, -18, 9, -6, 0, 0);
+            g.closePath();
+            g.fill(); g.stroke();
+            g.restore();
+          }
+          // Warm golden center
+          g.fillStyle = '#fde047';
+          g.strokeStyle = '#ca8a04';
+          g.lineWidth = 2;
+          g.beginPath(); g.arc(0, 0, 5.5, 0, Math.PI * 2); g.fill(); g.stroke();
+          g.restore();
+        } else if (id === 'wizard') {
+          // Starry indigo wizard hat with curved brim hugging the top of the ball
+          const by = cy - R * 0.84;
+          g.save();
+          // Wide curved brim
+          g.fillStyle = '#312e81';
+          g.strokeStyle = '#1e1b4b';
+          g.lineWidth = 3;
+          g.beginPath();
+          g.ellipse(cx, by + 3, 44, 12, 0, 0, Math.PI * 2);
+          g.fill(); g.stroke();
+          // Bent pointed cone
+          const wg = g.createLinearGradient(cx - 20, by - 56, cx + 22, by + 4);
+          wg.addColorStop(0, '#6366f1');
+          wg.addColorStop(0.55, '#3730a3');
+          wg.addColorStop(1, '#1e1b4b');
+          g.fillStyle = wg;
+          g.beginPath();
+          g.moveTo(cx - 26, by + 2);
+          g.quadraticCurveTo(cx - 12, by - 36, cx + 20, by - 54);
+          g.quadraticCurveTo(cx + 12, by - 22, cx + 26, by + 2);
+          g.quadraticCurveTo(cx, by + 10, cx - 26, by + 2);
+          g.closePath();
+          g.fill(); g.stroke();
+          // Golden hatband & buckle
+          g.fillStyle = '#facc15';
+          g.beginPath();
+          g.moveTo(cx - 25, by + 1);
+          g.quadraticCurveTo(cx, by + 9, cx + 25, by + 1);
+          g.lineTo(cx + 23, by - 7);
+          g.quadraticCurveTo(cx, by + 1, cx - 23, by - 7);
+          g.closePath();
+          g.fill();
+          g.strokeStyle = '#854d0e';
+          g.lineWidth = 2.4;
+          g.strokeRect(cx - 6, by - 5, 12, 9);
+          // Tiny golden stars on cone
+          g.fillStyle = '#fef08a';
+          [[cx - 6, by - 22, 3.2], [cx + 8, by - 35, 2.6], [cx - 12, by - 12, 2.2]].forEach(([sx, sy, sr]) => {
+            g.beginPath(); g.arc(sx, sy, sr, 0, Math.PI * 2); g.fill();
+          });
+          g.restore();
+        } else if (id === 'headphone') {
+          // Purple & glossy cyan anime-style headphones wrapping snugly around the sphere's top & sides
+          g.save();
+          // Dark ink outline for headband arch
+          g.lineCap = 'round';
+          g.strokeStyle = '#0f172a';
+          g.lineWidth = 12.6;
+          g.beginPath();
+          g.arc(cx, cy - 2, R + 5.5, Math.PI * 1.04, Math.PI * 1.96);
+          g.stroke();
+          // Deep royal-purple main headband
+          const hbGrad = g.createLinearGradient(cx - R, cy - R - 10, cx + R, cy);
+          hbGrad.addColorStop(0, '#6d28d9');
+          hbGrad.addColorStop(0.55, '#5b21b6');
+          hbGrad.addColorStop(1, '#4c1d95');
+          g.strokeStyle = hbGrad;
+          g.lineWidth = 8.2;
+          g.beginPath();
+          g.arc(cx, cy - 2, R + 5.5, Math.PI * 1.04, Math.PI * 1.96);
+          g.stroke();
+          // Signature cyan-turquoise accent band centered right at the top of the headband
+          g.lineCap = 'butt';
+          g.strokeStyle = '#22d3ee';
+          g.lineWidth = 8.0;
+          g.beginPath();
+          g.arc(cx, cy - 2, R + 5.5, Math.PI * 1.38, Math.PI * 1.62);
+          g.stroke();
+          // Crisp glossy white specular gleam along top & upper-right headband
+          g.lineCap = 'round';
+          g.strokeStyle = 'rgba(255, 255, 255, 0.82)';
+          g.lineWidth = 2.3;
+          g.beginPath();
+          g.arc(cx, cy - 2, R + 7.4, Math.PI * 1.43, Math.PI * 1.57);
+          g.stroke();
+          g.beginPath();
+          g.arc(cx, cy - 2, R + 7.4, Math.PI * 1.66, Math.PI * 1.83);
+          g.stroke();
+          // Left & right two-tone purple + glossy cyan earcups
+          const drawCup = (dir) => {
+            g.save();
+            const ex = cx + dir * (R + 3.5);
+            const ey = cy - 1;
+            // Inner purple housing hugging the sphere side
+            const purpGrad = g.createLinearGradient(ex - 9, ey - 18, ex + 9, ey + 18);
+            purpGrad.addColorStop(0, '#7c3aed');
+            purpGrad.addColorStop(0.55, '#5b21b6');
+            purpGrad.addColorStop(1, '#4c1d95');
+            g.fillStyle = purpGrad;
+            g.strokeStyle = '#0f172a';
+            g.lineWidth = 2.8;
+            g.beginPath();
+            g.roundRect(ex - 9.5, ey - 18, 19, 36, 9.5);
+            g.fill(); g.stroke();
+            // Outer glossy turquoise-cyan shell slightly offset outward
+            const ox = ex + dir * 3.2;
+            const cyanGrad = g.createLinearGradient(ox - 6, ey - 15, ox + 6, ey + 15);
+            cyanGrad.addColorStop(0, '#67e8f9');
+            cyanGrad.addColorStop(0.45, '#22d3ee');
+            cyanGrad.addColorStop(1, '#0891b2');
+            g.fillStyle = cyanGrad;
+            g.strokeStyle = '#0f172a';
+            g.lineWidth = 2.4;
+            g.beginPath();
+            g.roundRect(ox - 6.5, ey - 15, 13, 30, 6.5);
+            g.fill(); g.stroke();
+            // Crisp white anime highlight on the cyan shell
+            g.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+            g.lineWidth = 2.4;
+            g.lineCap = 'round';
+            g.beginPath();
+            g.moveTo(ox + dir * 1.2, ey - 10.5);
+            g.quadraticCurveTo(ox + dir * 3.0, ey - 3, ox + dir * 1.6, ey + 4);
+            g.stroke();
+            g.restore();
+          };
+          drawCup(-1); drawCup(1);
+          g.restore();
+        } else if (id === 'catears') {
+          // Adorable plump cat ears whose bases curve smoothly along the exact sphere arc
+          const drawEar = (dir) => {
+            g.save();
+            g.translate(cx, cy);
+            g.scale(dir, 1);
+            const rBase = R - 0.5;
+            const aInner = -1.24, aOuter = -0.52;
+            const x1 = Math.cos(aInner) * rBase, y1 = Math.sin(aInner) * rBase;
+            const x2 = Math.cos(aOuter) * rBase, y2 = Math.sin(aOuter) * rBase;
+            const cg = g.createLinearGradient(22, -62, 42, -26);
+            cg.addColorStop(0, '#475569');
+            cg.addColorStop(0.6, '#334155');
+            cg.addColorStop(1, '#1e293b');
+            g.fillStyle = cg;
+            g.strokeStyle = '#0f172a';
+            g.lineWidth = 2.6;
+            g.lineJoin = 'round';
+            g.beginPath();
+            g.moveTo(x1, y1);
+            g.bezierCurveTo(18, -55, 31, -65, 41, -62);
+            g.bezierCurveTo(48, -55, 47, -36, x2, y2);
+            g.arc(0, 0, rBase, aOuter, aInner, true);
+            g.closePath();
+            g.fill(); g.stroke();
+            // Soft pink inner ear also following the sphere's smooth curve
+            const rIn = R + 3.2;
+            const ai1 = -1.10, ai2 = -0.66;
+            const pg = g.createLinearGradient(34, -56, 26, -34);
+            pg.addColorStop(0, '#fda4af');
+            pg.addColorStop(1, '#fb7185');
+            g.fillStyle = pg;
+            g.beginPath();
+            g.moveTo(Math.cos(ai1) * rIn, Math.sin(ai1) * rIn);
+            g.bezierCurveTo(24, -50, 32, -57, 37.5, -55.5);
+            g.bezierCurveTo(41.5, -50, 41.5, -39, Math.cos(ai2) * rIn, Math.sin(ai2) * rIn);
+            g.arc(0, 0, rIn, ai2, ai1, true);
+            g.closePath();
+            g.fill();
+            g.restore();
+          };
+          drawEar(-1); drawEar(1);
+        } else if (id === 'fox') {
+          // Tall pointed amber fox ears with dark tips & smooth sphere-hugging curved bases
+          const drawFoxEar = (dir) => {
+            g.save();
+            g.translate(cx, cy);
+            g.scale(dir, 1);
+            const rBase = R - 0.5;
+            const aInner = -1.26, aOuter = -0.50;
+            const x1 = Math.cos(aInner) * rBase, y1 = Math.sin(aInner) * rBase;
+            const x2 = Math.cos(aOuter) * rBase, y2 = Math.sin(aOuter) * rBase;
+            const fg = g.createLinearGradient(47, -73, 24, -30);
+            fg.addColorStop(0, '#1e293b');
+            fg.addColorStop(0.28, '#ea580c');
+            fg.addColorStop(1, '#fb923c');
+            g.fillStyle = fg;
+            g.strokeStyle = '#7c2d12';
+            g.lineWidth = 2.6;
+            g.lineJoin = 'round';
+            g.beginPath();
+            g.moveTo(x1, y1);
+            g.bezierCurveTo(18, -58, 34, -71, 47, -73);
+            g.bezierCurveTo(53, -58, 51, -35, x2, y2);
+            g.arc(0, 0, rBase, aOuter, aInner, true);
+            g.closePath();
+            g.fill(); g.stroke();
+            // Cream fluffy inner ear curving smoothly along the sphere edge
+            const rIn = R + 3.0;
+            const ai1 = -1.12, ai2 = -0.65;
+            g.fillStyle = '#fef3c7';
+            g.beginPath();
+            g.moveTo(Math.cos(ai1) * rIn, Math.sin(ai1) * rIn);
+            g.bezierCurveTo(25, -52, 34, -60, 40, -61.5);
+            g.bezierCurveTo(43.5, -52, 43, -39, Math.cos(ai2) * rIn, Math.sin(ai2) * rIn);
+            g.arc(0, 0, rIn, ai2, ai1, true);
+            g.closePath();
+            g.fill();
+            g.restore();
+          };
+          drawFoxEar(-1); drawFoxEar(1);
+        } else if (id === 'devil') {
+          // Compact plump upward-curving 3D glossy crimson devil horns (clean sphere-fitted base, no cuff)
+          const drawHorn = (dir) => {
+            g.save();
+            g.translate(cx, cy);
+            g.scale(dir, 1);
+            // Horn body: plump outer swell curving upward to a crisp inward-hooked tip
+            const dg = g.createLinearGradient(18, -50, 48, -32);
+            dg.addColorStop(0, '#ef4444');
+            dg.addColorStop(0.32, '#dc2626');
+            dg.addColorStop(0.72, '#991b1b');
+            dg.addColorStop(1, '#450a0a');
+            g.fillStyle = dg;
+            g.strokeStyle = '#3b0712';
+            g.lineWidth = 2.2;
+            g.lineJoin = 'round';
+            g.beginPath();
+            g.moveTo(19, -39.5);
+            // Concave inner edge sweeping up to the sharp tip
+            g.bezierCurveTo(28, -45, 36, -55, 35, -67);
+            // Plump convex outer swell sweeping down to the sphere side
+            g.bezierCurveTo(47, -54, 49, -35, 36.5, -24.5);
+            // Clean curved base hugging the sphere arc directly
+            g.quadraticCurveTo(29.5, -34.5, 19, -39.5);
+            g.closePath();
+            g.fill();
+            g.stroke();
+
+            // Soft 3D glossy specular highlight ribbon along the inner-front curve
+            const hl = g.createLinearGradient(31, -63, 31, -30);
+            hl.addColorStop(0, 'rgba(255, 228, 230, 0.72)');
+            hl.addColorStop(0.55, 'rgba(254, 202, 202, 0.42)');
+            hl.addColorStop(1, 'rgba(254, 202, 202, 0)');
+            g.strokeStyle = hl;
+            g.lineWidth = 3.2;
+            g.lineCap = 'round';
+            g.beginPath();
+            g.moveTo(34.5, -61);
+            g.bezierCurveTo(38.5, -49, 36, -38, 28, -33);
+            g.stroke();
+            g.restore();
+          };
+          drawHorn(-1); drawHorn(1);
+        } else if (id === 'sprout') {
+          // Bouncy green sprout stem + two glossy leaves right on top of the ball
+          const baseY = cy - R * 0.94;
+          g.save();
+          // Stem
+          g.strokeStyle = '#15803d';
+          g.lineWidth = 5;
+          g.beginPath();
+          g.moveTo(cx, baseY + 2);
+          g.quadraticCurveTo(cx - 2, baseY - 14, cx + 1, baseY - 24);
+          g.stroke();
+          // Left & right glossy leaves
+          const drawLeaf = (dir, yOff, rot) => {
+            g.save();
+            g.translate(cx + 1, baseY - yOff);
+            g.rotate(rot);
+            const lg = g.createLinearGradient(0, -8, dir * 22, 6);
+            lg.addColorStop(0, '#86efac');
+            lg.addColorStop(1, '#16a34a');
+            g.fillStyle = lg;
+            g.strokeStyle = '#14532d';
+            g.lineWidth = 2.5;
+            g.beginPath();
+            g.moveTo(0, 0);
+            g.bezierCurveTo(dir * 8, -14, dir * 24, -12, dir * 26, -1);
+            g.bezierCurveTo(dir * 20, 10, dir * 8, 8, 0, 0);
+            g.closePath();
+            g.fill(); g.stroke();
+            // Highlight vein
+            g.strokeStyle = 'rgba(255,255,255,0.55)';
+            g.lineWidth = 1.6;
+            g.beginPath(); g.moveTo(dir * 4, -1); g.lineTo(dir * 18, -3); g.stroke();
+            g.restore();
+          };
+          drawLeaf(-1, 20, -0.25);
+          drawLeaf(1, 22, 0.22);
+          g.restore();
+        } else if (id === 'cap') {
+          // Sporty curved baseball cap hugging the top of the ball with forward-right visor
+          const by = cy - R * 0.62;
+          g.save();
+          // Dome hugging the top of the sphere
+          const capG = g.createLinearGradient(cx - 32, by - 36, cx + 32, by + 6);
+          capG.addColorStop(0, '#38bdf8');
+          capG.addColorStop(0.55, '#2563eb');
+          capG.addColorStop(1, '#1e3a8a');
+          g.fillStyle = capG;
+          g.strokeStyle = '#0f172a';
+          g.lineWidth = 3;
+          g.beginPath();
+          g.arc(cx, by + 6, 39, Math.PI * 1.04, Math.PI * 1.96);
+          g.quadraticCurveTo(cx, by + 13, cx - 39, by + 4);
+          g.closePath();
+          g.fill(); g.stroke();
+          // White front panel emblem
+          g.fillStyle = '#fef08a';
+          g.beginPath(); g.arc(cx + 8, by - 14, 5.5, 0, Math.PI * 2); g.fill();
+          // Top button
+          g.fillStyle = '#0284c7';
+          g.beginPath(); g.arc(cx, by - 33, 4.5, 0, Math.PI * 2); g.fill(); g.stroke();
+          // Curved visor brim sweeping out to the right
+          g.fillStyle = '#1d4ed8';
+          g.beginPath();
+          g.moveTo(cx - 10, by + 6);
+          g.quadraticCurveTo(cx + 28, by + 14, cx + 52, by + 4);
+          g.quadraticCurveTo(cx + 46, by - 6, cx + 34, by - 3);
+          g.quadraticCurveTo(cx + 12, by + 2, cx - 10, by + 6);
+          g.closePath();
+          g.fill(); g.stroke();
+          g.restore();
+        } else {
+          return null;
+        }
+
+        hatVectorCache[id] = oc;
+        return oc;
+      }
+
+      function drawHatOnBall(targetCtx, hatKey, x, y, r) {
+        const sp = getHatVectorSprite(hatKey);
+        if (!sp) return;
+        const scale = r / 44;
+        targetCtx.drawImage(sp, x - 80 * scale, y - 96 * scale, 160 * scale, 160 * scale);
+      }
+
+      function getHatSprite(hat) {
+        return getHatVectorSprite(hat) || getEmojiSprite(hat, 24);
+      }
+
+      // Custom ball-fitted Body accessory vector sprite cache ('back' behind sphere, 'front' hugging lower sphere)
+      const bodyVectorCache = {};
+      function getBodyVectorSprite(bodyId, layer) {
+        if (!bodyId) return null;
+        const key = `${bodyId}_${layer}`;
+        if (bodyVectorCache[key] !== undefined) return bodyVectorCache[key];
+        const sz = 160, cx = 80, cy = 96, R = 44;
+        const oc = document.createElement('canvas');
+        oc.width = sz; oc.height = sz;
+        const g = oc.getContext('2d');
+        g.lineJoin = 'round'; g.lineCap = 'round';
+        let drew = false;
+
+        if (bodyId === 'angelwing' && layer === 'back') {
+          drew = true;
+          const drawWing = (dir) => {
+            g.save();
+            g.translate(cx + dir * (R * 0.82), cy - 2);
+            g.scale(dir, 1);
+            const wg = g.createLinearGradient(0, -24, 34, 20);
+            wg.addColorStop(0, '#ffffff');
+            wg.addColorStop(0.65, '#f1f5f9');
+            wg.addColorStop(1, '#cbd5e1');
+            g.fillStyle = wg;
+            g.strokeStyle = '#64748b';
+            g.lineWidth = 2.6;
+            g.beginPath();
+            g.moveTo(0, 6);
+            g.bezierCurveTo(10, -24, 38, -28, 36, -8);
+            g.bezierCurveTo(42, -2, 34, 12, 23, 10);
+            g.bezierCurveTo(26, 20, 12, 24, 0, 14);
+            g.closePath();
+            g.fill(); g.stroke();
+            g.restore();
+          };
+          drawWing(-1); drawWing(1);
+        } else if (bodyId === 'devilwing' && layer === 'back') {
+          drew = true;
+          const drawBatWing = (dir) => {
+            g.save();
+            g.translate(cx + dir * (R * 0.82), cy - 2);
+            g.scale(dir, 1);
+            const bg = g.createLinearGradient(0, -24, 36, 20);
+            bg.addColorStop(0, '#7e22ce');
+            bg.addColorStop(0.55, '#4c1d95');
+            bg.addColorStop(1, '#1e1b4b');
+            g.fillStyle = bg;
+            g.strokeStyle = '#0f172a';
+            g.lineWidth = 2.6;
+            g.beginPath();
+            g.moveTo(0, 4);
+            g.lineTo(14, -22);
+            g.lineTo(38, -16);
+            g.quadraticCurveTo(28, -4, 34, 6);
+            g.quadraticCurveTo(22, 2, 20, 14);
+            g.quadraticCurveTo(10, 8, 0, 14);
+            g.closePath();
+            g.fill(); g.stroke();
+            g.restore();
+          };
+          drawBatWing(-1); drawBatWing(1);
+        } else if (bodyId === 'cape' && layer === 'back') {
+          drew = true;
+          // Flowing scarlet hero cape flaring out behind the lower sides of the ball
+          const cg = g.createLinearGradient(cx, cy - 10, cx, cy + R + 16);
+          cg.addColorStop(0, '#dc2626');
+          cg.addColorStop(0.65, '#b91c1c');
+          cg.addColorStop(1, '#7f1d1d');
+          g.fillStyle = cg;
+          g.strokeStyle = '#450a0a';
+          g.lineWidth = 2.8;
+          g.beginPath();
+          g.moveTo(cx - R * 0.82, cy + 4);
+          g.quadraticCurveTo(cx - R * 1.32, cy + 28, cx - R * 1.15, cy + R + 10);
+          g.quadraticCurveTo(cx, cy + R + 20, cx + R * 1.15, cy + R + 10);
+          g.quadraticCurveTo(cx + R * 1.32, cy + 28, cx + R * 0.82, cy + 4);
+          g.closePath();
+          g.fill(); g.stroke();
+        } else if (bodyId === 'cape' && layer === 'front') {
+          drew = true;
+          // Golden hero collar & round clasp sitting neatly at the lower front
+          const ny = cy + R * 0.62;
+          g.strokeStyle = '#facc15';
+          g.lineWidth = 5;
+          g.beginPath();
+          g.moveTo(cx - 28, ny - 6);
+          g.quadraticCurveTo(cx, ny + 8, cx + 28, ny - 6);
+          g.stroke();
+          g.fillStyle = '#fde047';
+          g.strokeStyle = '#854d0e';
+          g.lineWidth = 2.4;
+          g.beginPath(); g.arc(cx, ny + 2, 7, 0, Math.PI * 2); g.fill(); g.stroke();
+        } else if (bodyId === 'scarf' && layer === 'front') {
+          drew = true;
+          // Plush pure-red scarf wrapping snugly around the exact lower outer contour of the sphere
+          g.save();
+          g.translate(cx, cy);
+          const rWrap = R + 1.8;
+          const aSide = 0.42; // ~24 deg below equator so it hugs both sides & full bottom arc seamlessly
+          const rx = Math.cos(aSide) * rWrap;
+          const ry = Math.sin(aSide) * rWrap;
+
+          // Fluttering scarf tail draping out from lower-right knot
+          const tg = g.createLinearGradient(12, 32, 34, 58);
+          tg.addColorStop(0, '#ef4444');
+          tg.addColorStop(0.45, '#dc2626');
+          tg.addColorStop(1, '#991b1b');
+          g.fillStyle = tg;
+          g.strokeStyle = '#7f1d1d';
+          g.lineWidth = 2.4;
+          g.lineJoin = 'round';
+          g.beginPath();
+          g.moveTo(16, 33);
+          g.quadraticCurveTo(33, 40, 32, 56);
+          g.lineTo(15, 54);
+          g.quadraticCurveTo(17, 43, 8, 36);
+          g.closePath();
+          g.fill(); g.stroke();
+
+          // Main spherical wrap hugging the exact lower arc of the ball (no gaps on sides or bottom)
+          const sg = g.createLinearGradient(-rx, ry, rx, rWrap);
+          sg.addColorStop(0, '#b91c1c');
+          sg.addColorStop(0.32, '#dc2626');
+          sg.addColorStop(0.55, '#ef4444');
+          sg.addColorStop(0.82, '#dc2626');
+          sg.addColorStop(1, '#991b1b');
+          g.fillStyle = sg;
+          g.strokeStyle = '#7f1d1d';
+          g.lineWidth = 2.5;
+          g.beginPath();
+          g.moveTo(-rx, ry);
+          // Upper rim sweeping across the front of the sphere in 3D perspective
+          g.quadraticCurveTo(0, 41, rx, ry);
+          // Outer/lower rim hugging the exact circular contour of the ball
+          g.arc(0, 0, rWrap, aSide, Math.PI - aSide, false);
+          g.closePath();
+          g.fill(); g.stroke();
+
+          // Soft curved cloth fold crease following the wrap
+          g.strokeStyle = 'rgba(127, 29, 29, 0.34)';
+          g.lineWidth = 2.2;
+          g.beginPath();
+          g.moveTo(-rx * 0.72, ry + 11);
+          g.quadraticCurveTo(0, 43, rx * 0.72, ry + 11);
+          g.stroke();
+
+          g.restore();
+        } else if (bodyId === 'bowtie' && layer === 'front') {
+          drew = true;
+          // Crisp white shirt collar + bright red gentleman bowtie at bottom front
+          const by = cy + R * 0.72;
+          g.fillStyle = '#ffffff';
+          g.strokeStyle = '#475569';
+          g.lineWidth = 2.2;
+          g.beginPath();
+          g.moveTo(cx - 22, by - 8); g.lineTo(cx, by + 2); g.lineTo(cx - 12, by + 10); g.closePath();
+          g.moveTo(cx + 22, by - 8); g.lineTo(cx, by + 2); g.lineTo(cx + 12, by + 10); g.closePath();
+          g.fill(); g.stroke();
+          // Bowtie wings
+          g.fillStyle = '#e11d48';
+          g.strokeStyle = '#881337';
+          g.lineWidth = 2.4;
+          g.beginPath();
+          g.moveTo(cx, by + 2); g.lineTo(cx - 18, by - 7); g.lineTo(cx - 18, by + 11); g.closePath();
+          g.moveTo(cx, by + 2); g.lineTo(cx + 18, by - 7); g.lineTo(cx + 18, by + 11); g.closePath();
+          g.fill(); g.stroke();
+          g.fillStyle = '#fb7185';
+          g.beginPath(); g.roundRect(cx - 5, by - 3, 10, 10, 4); g.fill(); g.stroke();
+        }
+
+        bodyVectorCache[key] = drew ? oc : null;
+        return bodyVectorCache[key];
+      }
+
+      function drawBodyOnBall(targetCtx, bodyId, layer, x, y, r) {
+        const sp = getBodyVectorSprite(bodyId, layer);
+        if (!sp) return;
+        const scale = r / 44;
+        targetCtx.drawImage(sp, x - 80 * scale, y - 96 * scale, 160 * scale, 160 * scale);
+      }
+
+      // ============================================================
+      // LIVING AESTHETIC COSMETIC SYSTEM (唯美動態造型：離屏微貼圖＋流體微動效，ZERO per-frame gradients!)
+      // ============================================================
+      const auraAmbientCache = {};
+      function getAuraAmbient(kind) {
+        if (auraAmbientCache[kind]) return auraAmbientCache[kind];
+        const sz = 96, c = sz * 0.5;
+        const oc = document.createElement('canvas');
+        oc.width = sz; oc.height = sz;
+        const g = oc.getContext('2d');
+        const pal = {
+          fire:      ['rgba(254, 215, 170, 0.78)', 'rgba(249, 115, 22, 0.36)', 'rgba(239, 68, 68, 0)'],
+          lightning: ['rgba(224, 242, 254, 0.72)', 'rgba(56, 189, 248, 0.30)', 'rgba(14, 165, 233, 0)'],
+          sakura:    ['rgba(255, 235, 245, 0.76)', 'rgba(244, 114, 182, 0.34)', 'rgba(236, 72, 153, 0)'],
+          star:      ['rgba(254, 243, 199, 0.74)', 'rgba(129, 140, 248, 0.34)', 'rgba(79, 70, 229, 0)'],
+          rainbow:   ['rgba(255, 255, 255, 0.72)', 'rgba(192, 132, 252, 0.30)', 'rgba(56, 189, 248, 0)'],
+          ice:       ['rgba(224, 242, 254, 0.76)', 'rgba(103, 232, 249, 0.36)', 'rgba(14, 165, 233, 0)'],
+          bubble:    ['rgba(240, 249, 255, 0.72)', 'rgba(125, 211, 252, 0.32)', 'rgba(192, 132, 252, 0)'],
+          heart:     ['rgba(255, 228, 230, 0.76)', 'rgba(251, 113, 133, 0.36)', 'rgba(244, 63, 94, 0)'],
+          butterfly: ['rgba(237, 233, 254, 0.76)', 'rgba(167, 139, 250, 0.38)', 'rgba(56, 189, 248, 0)'],
+          moon:      ['rgba(241, 245, 249, 0.76)', 'rgba(148, 163, 184, 0.34)', 'rgba(99, 102, 241, 0)'],
+          dragon:    ['rgba(209, 250, 229, 0.76)', 'rgba(16, 185, 129, 0.38)', 'rgba(6, 182, 212, 0)']
+        }[kind] || ['rgba(254, 243, 199, 0.7)', 'rgba(129, 140, 248, 0.3)', 'rgba(99, 102, 241, 0)'];
+        const rg = g.createRadialGradient(c, c, 14, c, c, 45);
+        rg.addColorStop(0, pal[0]);
+        rg.addColorStop(0.52, pal[1]);
+        rg.addColorStop(1, pal[2]);
+        g.fillStyle = rg;
+        g.beginPath(); g.arc(c, c, 45, 0, Math.PI * 2); g.fill();
+        auraAmbientCache[kind] = oc;
+        return oc;
+      }
+
+      // 7 soft pastel rainbow palette (紅→橘→黃→綠→藍→靛→紫 淺色系) for silky time-shifting gradient
+      const PASTEL_RAINBOW_7 = [
+        { h: 350, rgb: '253, 164, 175', hex: '#fda4af' }, // 淺粉紅
+        { h: 28,  rgb: '253, 186, 116', hex: '#fdba74' }, // 淺杏橘
+        { h: 48,  rgb: '253, 230, 138', hex: '#fde68a' }, // 淺鵝黃
+        { h: 148, rgb: '134, 239, 172', hex: '#86efac' }, // 淺薄荷綠
+        { h: 199, rgb: '125, 211, 252', hex: '#7dd3fc' }, // 淺天藍
+        { h: 234, rgb: '165, 180, 252', hex: '#a5b4fc' }, // 淺霧靛
+        { h: 274, rgb: '216, 180, 254', hex: '#d8b4fe' }  // 淺薰衣草紫
+      ];
+      const pastelMistCache = [];
+      function getPastelMist(idx) {
+        const i = ((idx % 7) + 7) % 7;
+        if (pastelMistCache[i]) return pastelMistCache[i];
+        const sz = 96, c = sz * 0.5;
+        const oc = document.createElement('canvas');
+        oc.width = sz; oc.height = sz;
+        const g = oc.getContext('2d');
+        const rgb = PASTEL_RAINBOW_7[i].rgb;
+        const rg = g.createRadialGradient(c, c, 12, c, c, 46);
+        rg.addColorStop(0, `rgba(255, 255, 255, 0.72)`);
+        rg.addColorStop(0.38, `rgba(${rgb}, 0.62)`);
+        rg.addColorStop(0.76, `rgba(${rgb}, 0.22)`);
+        rg.addColorStop(1, `rgba(${rgb}, 0)`);
+        g.fillStyle = rg;
+        g.beginPath(); g.arc(c, c, 46, 0, Math.PI * 2); g.fill();
+        pastelMistCache[i] = oc;
+        return oc;
+      }
+
+      // Pre-rendered 32x32 / 48x48 individual living element sprites (baked ONCE!)
+      const cosmeticElemCache = {};
+      function getCosmeticElem(key) {
+        if (cosmeticElemCache[key]) return cosmeticElemCache[key];
+        const oc = document.createElement('canvas');
+        const sz = 40, c = sz * 0.5;
+        oc.width = sz; oc.height = sz;
+        const g = oc.getContext('2d');
+
+        if (key === 'petal') {
+          // Soft translucent watercolor sakura petal
+          const rg = g.createRadialGradient(c, c, 2, c, c, 16);
+          rg.addColorStop(0, 'rgba(255, 228, 242, 0.55)');
+          rg.addColorStop(1, 'rgba(244, 114, 182, 0)');
+          g.fillStyle = rg;
+          g.beginPath(); g.arc(c, c, 16, 0, Math.PI * 2); g.fill();
+          const pg = g.createLinearGradient(c, c - 11, c, c + 10);
+          pg.addColorStop(0, 'rgba(255, 248, 252, 0.98)');
+          pg.addColorStop(0.55, 'rgba(249, 168, 212, 0.95)');
+          pg.addColorStop(1, 'rgba(236, 72, 153, 0.85)');
+          g.fillStyle = pg;
+          g.beginPath();
+          g.moveTo(c, c + 10);
+          g.bezierCurveTo(c - 10, c + 4, c - 9, c - 9, c - 2.6, c - 10.5);
+          g.lineTo(c, c - 5.5);
+          g.lineTo(c + 2.6, c - 10.5);
+          g.bezierCurveTo(c + 9, c - 9, c + 10, c + 4, c, c + 10);
+          g.closePath();
+          g.fill();
+        } else if (key === 'flame_wisp') {
+          // Luminous rising fox-fire teardrop wisp
+          const rg = g.createRadialGradient(c, c + 3, 2, c, c, 18);
+          rg.addColorStop(0, 'rgba(254, 249, 195, 0.96)');
+          rg.addColorStop(0.42, 'rgba(251, 146, 60, 0.78)');
+          rg.addColorStop(0.75, 'rgba(239, 68, 68, 0.35)');
+          rg.addColorStop(1, 'rgba(239, 68, 68, 0)');
+          g.fillStyle = rg;
+          g.beginPath(); g.arc(c, c, 18, 0, Math.PI * 2); g.fill();
+          const fg = g.createLinearGradient(c, c + 11, c, c - 13);
+          fg.addColorStop(0, 'rgba(249, 115, 22, 0.92)');
+          fg.addColorStop(0.55, 'rgba(253, 224, 71, 0.94)');
+          fg.addColorStop(1, 'rgba(255, 255, 255, 0.15)');
+          g.fillStyle = fg;
+          g.beginPath();
+          g.moveTo(c, c + 10);
+          g.bezierCurveTo(c + 9, c + 8, c + 8, c - 3, c, c - 13);
+          g.bezierCurveTo(c - 8, c - 3, c - 9, c + 8, c, c + 10);
+          g.closePath();
+          g.fill();
+        } else if (key === 'ember') {
+          const rg = g.createRadialGradient(c, c, 1, c, c, 11);
+          rg.addColorStop(0, 'rgba(255, 255, 255, 1)');
+          rg.addColorStop(0.38, 'rgba(253, 224, 71, 0.9)');
+          rg.addColorStop(0.75, 'rgba(249, 115, 22, 0.35)');
+          rg.addColorStop(1, 'rgba(249, 115, 22, 0)');
+          g.fillStyle = rg;
+          g.beginPath(); g.arc(c, c, 11, 0, Math.PI * 2); g.fill();
+        } else if (key === 'star_gold' || key === 'star_white') {
+          const coreCol = key === 'star_gold' ? '#fde047' : '#ffffff';
+          const haloCol = key === 'star_gold' ? 'rgba(251, 191, 36, 0.45)' : 'rgba(165, 180, 252, 0.48)';
+          const rg = g.createRadialGradient(c, c, 1, c, c, 16);
+          rg.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+          rg.addColorStop(0.4, haloCol);
+          rg.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          g.fillStyle = rg;
+          g.beginPath(); g.arc(c, c, 16, 0, Math.PI * 2); g.fill();
+          g.fillStyle = coreCol;
+          g.beginPath();
+          g.moveTo(c, c - 14); g.lineTo(c + 2.4, c - 2.4);
+          g.lineTo(c + 14, c); g.lineTo(c + 2.4, c + 2.4);
+          g.lineTo(c, c + 14); g.lineTo(c - 2.4, c + 2.4);
+          g.lineTo(c - 14, c); g.lineTo(c - 2.4, c - 2.4);
+          g.closePath();
+          g.fill();
+        } else if (key.startsWith('prism_')) {
+          const cols = [
+            ['rgba(255,241,245,0.95)', 'rgba(251,113,133,0.68)'],
+            ['rgba(255,247,237,0.95)', 'rgba(251,191,36,0.68)'],
+            ['rgba(236,253,245,0.95)', 'rgba(52,211,153,0.68)'],
+            ['rgba(240,249,255,0.95)', 'rgba(56,189,248,0.70)'],
+            ['rgba(250,245,255,0.95)', 'rgba(192,132,252,0.72)']
+          ];
+          const idx = parseInt(key.split('_')[1], 10) % cols.length;
+          const rg = g.createRadialGradient(c - 2, c - 2, 1, c, c, 14);
+          rg.addColorStop(0, cols[idx][0]);
+          rg.addColorStop(0.5, cols[idx][1]);
+          rg.addColorStop(1, 'rgba(255,255,255,0)');
+          g.fillStyle = rg;
+          g.beginPath(); g.arc(c, c, 14, 0, Math.PI * 2); g.fill();
+          // Tiny iridescent soap-bubble highlight arc
+          g.strokeStyle = 'rgba(255,255,255,0.75)';
+          g.lineWidth = 1.4;
+          g.beginPath(); g.arc(c, c, 6.5, -2.3, -1.1); g.stroke();
+        } else if (key === 'snowflake') {
+          g.strokeStyle = '#e0f2fe';
+          g.lineWidth = 2;
+          g.lineCap = 'round';
+          for (let i = 0; i < 6; i++) {
+            const a = (i * Math.PI) / 3;
+            const x1 = c + Math.cos(a) * 12, y1 = c + Math.sin(a) * 12;
+            g.beginPath(); g.moveTo(c, c); g.lineTo(x1, y1); g.stroke();
+            const xm = c + Math.cos(a) * 7.5, ym = c + Math.sin(a) * 7.5;
+            g.beginPath();
+            g.moveTo(xm + Math.cos(a + 0.7) * 3.5, ym + Math.sin(a + 0.7) * 3.5);
+            g.lineTo(xm, ym);
+            g.lineTo(xm + Math.cos(a - 0.7) * 3.5, ym + Math.sin(a - 0.7) * 3.5);
+            g.stroke();
+          }
+          g.fillStyle = '#ffffff';
+          g.beginPath(); g.arc(c, c, 2.5, 0, Math.PI * 2); g.fill();
+        } else if (key === 'heart_el') {
+          const hg = g.createRadialGradient(c - 2, c - 3, 2, c, c, 13);
+          hg.addColorStop(0, '#fff1f2');
+          hg.addColorStop(0.45, '#fb7185');
+          hg.addColorStop(1, '#e11d48');
+          g.fillStyle = hg;
+          g.beginPath();
+          g.moveTo(c, c + 10);
+          g.bezierCurveTo(c - 14, c + 1, c - 13, c - 11, c, c - 4);
+          g.bezierCurveTo(c + 13, c - 11, c + 14, c + 1, c, c + 10);
+          g.closePath();
+          g.fill();
+        } else if (key === 'butterfly_el') {
+          const bg = g.createLinearGradient(c - 12, c - 10, c + 12, c + 10);
+          bg.addColorStop(0, '#38bdf8');
+          bg.addColorStop(0.5, '#c084fc');
+          bg.addColorStop(1, '#f472b6');
+          g.fillStyle = bg;
+          g.beginPath();
+          g.ellipse(c - 6, c - 3, 7, 5, -0.45, 0, Math.PI * 2);
+          g.ellipse(c + 6, c - 3, 7, 5, 0.45, 0, Math.PI * 2);
+          g.ellipse(c - 4.5, c + 4, 4.5, 3.5, 0.35, 0, Math.PI * 2);
+          g.ellipse(c + 4.5, c + 4, 4.5, 3.5, -0.35, 0, Math.PI * 2);
+          g.fill();
+          g.fillStyle = '#ffffff';
+          g.beginPath(); g.ellipse(c, c, 1.5, 5.5, 0, 0, Math.PI * 2); g.fill();
+        } else if (key === 'moon_el') {
+          g.fillStyle = '#fef9c3';
+          g.beginPath(); g.arc(c, c, 11, 0, Math.PI * 2); g.fill();
+          g.globalCompositeOperation = 'destination-out';
+          g.beginPath(); g.arc(c + 5, c - 2, 9.5, 0, Math.PI * 2); g.fill();
+          g.globalCompositeOperation = 'source-over';
+        }
+        cosmeticElemCache[key] = oc;
+        return oc;
+      }
+
+      // Unified living 2-layer aesthetic cosmetic renderer ('back' = behind ball, 'front' = foreground wrap/petals)
+      function drawCosmeticAura(c, kind, x, y, r, nowMs, phase, layer, lightweight = false) {
+        if (!kind) return;
+        const t = nowMs * 0.001 + phase;
+
+        if (layer === 'back') {
+          // Luminous ambient mist behind ball (slightly richer so every cosmetic reads clearly at a glance)
+          const ambSz = r * 3.65;
+          const ambPulse = 0.72 + 0.16 * Math.sin(t * 2.2);
+          c.globalAlpha = ambPulse;
+          c.drawImage(getAuraAmbient(kind), x - ambSz * 0.5, y - ambSz * 0.5, ambSz, ambSz);
+          if (lightweight) { c.globalAlpha = 1; return; }
+
+          if (kind === 'fire') {
+            // 🔥 狐火流焰：7 團獨立從球側與下方騰起搖曳的半透明漸層火苗＋4 顆上升金火星
+            const wispSp = getCosmeticElem('flame_wisp');
+            const emberSp = getCosmeticElem('ember');
+            for (let i = 0; i < 7; i++) {
+              const life = ((t * 0.88 + i * 0.1428) % 1 + 1) % 1;
+              const spread = Math.sin(i * 2.35 + phase) * r * 0.94;
+              const sway = Math.sin(life * 5.2 + i * 1.7) * r * 0.24;
+              const fx = x + spread * (1 - life * 0.50) + sway;
+              const fy = y + r * 0.45 - life * r * 2.15;
+              const alpha = Math.pow(Math.sin(life * Math.PI), 0.72);
+              const sz = r * (1.46 - life * 0.55);
+              c.globalAlpha = alpha * 0.96;
+              c.drawImage(wispSp, fx - sz * 0.5, fy - sz * 0.5, sz, sz);
+            }
+            for (let i = 0; i < 4; i++) {
+              const life = ((t * 0.65 + i * 0.25 + 0.15) % 1 + 1) % 1;
+              const ex = x + Math.cos(i * 1.9 + t * 1.8) * r * 1.05;
+              const ey = y + r * 0.1 - life * r * 2.35;
+              const sz = r * 0.78 * (1 - life * 0.35);
+              c.globalAlpha = Math.sin(life * Math.PI) * 0.96;
+              c.drawImage(emberSp, ex - sz * 0.5, ey - sz * 0.5, sz, sz);
+            }
+          } else if (kind === 'sakura') {
+            // 🌸 櫻吹雪（後景花瓣）：4 片柔美水彩花瓣隨風斜落漂過球後
+            const petSp = getCosmeticElem('petal');
+            for (let i = 0; i < 4; i++) {
+              const life = ((t * 0.44 + i * 0.25) % 1 + 1) % 1;
+              const px = x - r * 1.25 + life * r * 2.5 + Math.sin(life * 4.5 + i) * r * 0.24;
+              const py = y - r * 1.35 + life * r * 2.55 + Math.cos(life * 3.2 + i) * r * 0.16;
+              const sz = r * (1.08 + (i % 2) * 0.24);
+              c.save();
+              c.globalAlpha = Math.pow(Math.sin(life * Math.PI), 0.72) * 0.96;
+              c.translate(px, py);
+              c.rotate(life * 2.5 + i * 1.6);
+              c.drawImage(petSp, -sz * 0.5, -sz * 0.5, sz, sz);
+              c.restore();
+            }
+          } else if (kind === 'star') {
+            // ✨ 星河微光：動態斜向 3D 星環（背面半圈：緩慢傾角呼吸＋沿環流動的彗星流光）
+            const tilt = -0.36 + Math.sin(t * 1.1) * 0.14;
+            const rx = r * (1.64 + 0.05 * Math.sin(t * 1.8));
+            const ry = r * (0.66 + 0.04 * Math.cos(t * 1.4));
+            const cometA = ((t * 2.15) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+            c.save();
+            c.translate(x, y);
+            c.rotate(tilt);
+            // Soft base golden ring (back half)
+            c.globalAlpha = 0.30;
+            c.strokeStyle = '#fbbf24';
+            c.lineWidth = Math.max(4.6, r * 0.26);
+            c.beginPath();
+            c.ellipse(0, 0, rx, ry, 0, Math.PI, Math.PI * 2);
+            c.stroke();
+            c.globalAlpha = 0.72 + 0.16 * Math.sin(t * 2.2);
+            c.strokeStyle = '#fef08a';
+            c.lineWidth = Math.max(1.8, r * 0.105);
+            c.stroke();
+            // Flowing luminous stardust arc & comet glint when on the back half (PI .. 2*PI)
+            if (cometA >= Math.PI) {
+              const tailStart = Math.max(Math.PI, cometA - 0.95);
+              c.lineCap = 'round';
+              c.globalAlpha = 0.88;
+              c.strokeStyle = '#ffffff';
+              c.lineWidth = Math.max(2.4, r * 0.14);
+              c.beginPath();
+              c.ellipse(0, 0, rx, ry, 0, tailStart, cometA);
+              c.stroke();
+              const cx0 = Math.cos(cometA) * rx, cy0 = Math.sin(cometA) * ry;
+              const sWhite = getCosmeticElem('star_white');
+              const gSz = r * 0.92;
+              c.globalAlpha = 0.95;
+              c.drawImage(sWhite, cx0 - gSz * 0.5, cy0 - gSz * 0.5, gSz, gSz);
+            }
+            c.restore();
+          } else if (kind === 'rainbow') {
+            // 🌈 7 淺色漸變：隨時間絲滑流轉於 7 種馬卡龍淺色之間（不分段、柔美珍珠極光感）
+            const flow = ((t * 0.65) % 7 + 7) % 7;
+            const i0 = Math.floor(flow);
+            const i1 = (i0 + 1) % 7;
+            const blend = flow - i0;
+            const smoothB = blend * blend * (3 - 2 * blend); // smoothstep crossfade
+            const mistSz = r * 4.05;
+            c.globalAlpha = (1 - smoothB) * 0.92;
+            c.drawImage(getPastelMist(i0), x - mistSz * 0.5, y - mistSz * 0.5, mistSz, mistSz);
+            c.globalAlpha = smoothB * 0.92;
+            c.drawImage(getPastelMist(i1), x - mistSz * 0.5, y - mistSz * 0.5, mistSz, mistSz);
+
+            // Soft continuous pearlescent rim smoothly morphing between current & next pastel hue
+            const h0 = PASTEL_RAINBOW_7[i0].h;
+            let dh = PASTEL_RAINBOW_7[i1].h - h0;
+            if (dh > 180) dh -= 360;
+            if (dh < -180) dh += 360;
+            const curH = (h0 + dh * smoothB + 360) % 360;
+            const pulseR = r * (1.24 + 0.04 * Math.sin(t * 2.2));
+            c.globalAlpha = 0.35;
+            c.strokeStyle = `hsl(${curH}, 88%, 80%)`;
+            c.lineWidth = Math.max(5.2, r * 0.30);
+            c.beginPath();
+            c.arc(x, y, pulseR, 0, Math.PI * 2);
+            c.stroke();
+            c.globalAlpha = 0.86;
+            c.strokeStyle = `hsl(${curH}, 90%, 84%)`;
+            c.lineWidth = Math.max(2.2, r * 0.13);
+            c.stroke();
+          } else if (kind === 'lightning') {
+            // ⚡ 蒼雷蓄電：放電瞬間微提底暈亮度，不畫圓環，保持純粹不規則電弧感
+            const cycle = 1.85;
+            const local = ((t % cycle) + cycle) % cycle;
+            if (local < 0.88) {
+              const pulse = Math.sin((local / 0.88) * Math.PI);
+              const flashSz = r * (3.6 + pulse * 0.45);
+              c.globalAlpha = pulse * 0.55;
+              c.drawImage(getAuraAmbient('lightning'), x - flashSz * 0.5, y - flashSz * 0.5, flashSz, flashSz);
+            }
+          } else if (kind === 'ice') {
+            // ❄️ 冰晶雪舞（後景）：仿火焰纏身層次，7 片半透明雪花與 5 顆冰霜微塵從球上方輕飄落下
+            const sfSp = getCosmeticElem('snowflake');
+            const moteSp = getCosmeticElem('star_white');
+            for (let i = 0; i < 7; i++) {
+              const life = ((t * 0.62 + i * 0.1428) % 1 + 1) % 1;
+              const spread = Math.sin(i * 2.35 + phase) * r * 1.15;
+              const sway = Math.sin(life * 4.8 + i * 1.9) * r * 0.28;
+              const fx = x + spread + sway;
+              const fy = y - r * 1.65 + life * r * 3.1;
+              const alpha = Math.pow(Math.sin(life * Math.PI), 0.72);
+              const sz = r * (0.72 + (i % 3) * 0.18);
+              c.save();
+              c.globalAlpha = alpha * 0.94;
+              c.translate(fx, fy);
+              c.rotate(life * 2.4 + i * 1.3);
+              c.drawImage(sfSp, -sz * 0.5, -sz * 0.5, sz, sz);
+              c.restore();
+            }
+            for (let i = 0; i < 5; i++) {
+              const life = ((t * 0.50 + i * 0.2 + 0.1) % 1 + 1) % 1;
+              const mx = x + Math.cos(i * 2.1 + t * 1.2) * r * 1.12;
+              const my = y - r * 1.5 + life * r * 2.9;
+              const sz = r * (0.42 + (i % 2) * 0.16);
+              c.globalAlpha = Math.sin(life * Math.PI) * 0.90;
+              c.drawImage(moteSp, mx - sz * 0.5, my - sz * 0.5, sz, sz);
+            }
+          } else if (kind === 'dragon') {
+            const spin = t * 2.4;
+            c.save();
+            c.translate(x, y);
+            c.rotate(spin);
+            c.strokeStyle = 'rgba(52, 211, 153, 0.82)';
+            c.lineWidth = Math.max(2.6, r * 0.16);
+            c.beginPath(); c.arc(0, 0, r * 1.32, 0, Math.PI * 1.15); c.stroke();
+            c.strokeStyle = 'rgba(34, 211, 238, 0.78)';
+            c.beginPath(); c.arc(0, 0, r * 1.48, Math.PI, Math.PI * 2.15); c.stroke();
+            c.restore();
+          }
+          c.globalAlpha = 1;
+          return;
+        }
+
+        // === FRONT LAYER (drawn gracefully ON TOP of ball body for true 3D depth!) ===
+        if (lightweight) return;
+
+        if (kind === 'lightning') {
+          // ⚡ 蒼雷纏身：每 1.85 秒觸發 0.88 秒「不規則折線閃電＋尖銳分叉」竄過球身！
+          const cycle = 1.85;
+          const local = ((t % cycle) + cycle) % cycle;
+          if (local > 0.88) return;
+          let env = 0;
+          if (local < 0.34) env = Math.pow(Math.sin((local / 0.34) * Math.PI), 0.55);
+          else if (local > 0.42) env = Math.pow(Math.sin(((local - 0.42) / 0.46) * Math.PI), 0.55);
+          if (env < 0.06) return;
+
+          const step = Math.floor(local / 0.09);
+          const boltHash = (n) => {
+            const v = Math.sin(n * 127.1 + step * 311.7 + Math.floor(t / cycle) * 74.7 + phase * 19.3) * 43758.5453;
+            return v - Math.floor(v);
+          };
+
+          const strokeJagged = (pts, scaleW = 1) => {
+            c.lineCap = 'butt';
+            c.lineJoin = 'miter';
+            c.miterLimit = 3;
+            c.beginPath();
+            for (let i = 0; i < pts.length; i++) {
+              if (i === 0) c.moveTo(pts[i][0], pts[i][1]);
+              else c.lineTo(pts[i][0], pts[i][1]);
+            }
+            c.globalAlpha = env * 0.48;
+            c.strokeStyle = '#06b6d4';
+            c.lineWidth = Math.max(4.8, r * 0.28) * scaleW;
+            c.stroke();
+            c.globalAlpha = env * 0.95;
+            c.strokeStyle = '#7dd3fc';
+            c.lineWidth = Math.max(2.3, r * 0.13) * scaleW;
+            c.stroke();
+            c.globalAlpha = env;
+            c.strokeStyle = '#ffffff';
+            c.lineWidth = Math.max(1.2, r * 0.065) * scaleW;
+            c.stroke();
+          };
+
+          // Build a genuinely irregular jagged bolt from (x0,y0) to (x1,y1) with uneven segment lengths & sharp kinks
+          const drawIrregularBolt = (x0, y0, x1, y1, segs, salt, withFork) => {
+            const dx = x1 - x0, dy = y1 - y0;
+            const len = Math.max(1, Math.hypot(dx, dy));
+            const nx = -dy / len, ny = dx / len;
+            // Uneven sorted progress stops along the bolt
+            const stops = [0];
+            for (let i = 1; i < segs; i++) {
+              const baseF = i / segs;
+              const jitterF = (boltHash(salt + i * 3.1) - 0.5) * (0.65 / segs);
+              stops.push(Math.max(0.06, Math.min(0.94, baseF + jitterF)));
+            }
+            stops.push(1);
+            stops.sort((a, b) => a - b);
+
+            const pts = [];
+            for (let i = 0; i < stops.length; i++) {
+              const f = stops[i];
+              // Irregular sharp perpendicular offset (random sign & amplitude, NOT a regular alternating wave!)
+              const amp = (i === 0 || i === stops.length - 1) ? 0
+                : ((boltHash(salt + i * 7.7) - 0.5) * 2.0) * r * (0.58 * Math.sin(f * Math.PI) + 0.18);
+              pts.push([x0 + dx * f + nx * amp, y0 + dy * f + ny * amp]);
+            }
+            strokeJagged(pts, 1);
+
+            // Optional irregular mini-fork splitting off a mid-kink!
+            if (withFork && pts.length >= 4) {
+              const fi = 1 + Math.floor(boltHash(salt + 41.2) * (pts.length - 3));
+              const fp = pts[fi];
+              const fAng = Math.atan2(dy, dx) + (boltHash(salt + 53.9) > 0.5 ? 0.85 : -0.85) + (boltHash(salt + 61.1) - 0.5) * 0.4;
+              const fLen = r * (0.55 + boltHash(salt + 71.3) * 0.45);
+              const fMidX = fp[0] + Math.cos(fAng) * fLen * 0.52 + (boltHash(salt + 83.4) - 0.5) * r * 0.25;
+              const fMidY = fp[1] + Math.sin(fAng) * fLen * 0.52 + (boltHash(salt + 91.2) - 0.5) * r * 0.25;
+              const fEndX = fp[0] + Math.cos(fAng) * fLen;
+              const fEndY = fp[1] + Math.sin(fAng) * fLen;
+              strokeJagged([fp, [fMidX, fMidY], [fEndX, fEndY]], 0.65);
+            }
+          };
+
+          // Bolt 1: strikes irregularly right across the ball from one side to the opposite outer edge
+          const a1 = boltHash(1.1) * Math.PI * 2;
+          const a2 = a1 + Math.PI * (0.78 + boltHash(2.3) * 0.55);
+          const r1 = r * (1.12 + boltHash(3.7) * 0.28);
+          const r2 = r * (1.15 + boltHash(4.9) * 0.30);
+          drawIrregularBolt(x + Math.cos(a1) * r1, y + Math.sin(a1) * r1, x + Math.cos(a2) * r2, y + Math.sin(a2) * r2, 6, 10, true);
+
+          // Bolt 2: shorter erratic surface crackle jumping across another chord
+          const b1 = a1 + 1.1 + boltHash(6.2) * 1.4;
+          const b2 = b1 + 1.4 + boltHash(7.4) * 1.2;
+          const rb1 = r * (0.95 + boltHash(8.1) * 0.32);
+          const rb2 = r * (1.05 + boltHash(9.5) * 0.35);
+          drawIrregularBolt(x + Math.cos(b1) * rb1, y + Math.sin(b1) * rb1, x + Math.cos(b2) * rb2, y + Math.sin(b2) * rb2, 5, 30, false);
+          c.globalAlpha = 1;
+        } else if (kind === 'sakura') {
+          // 🌸 櫻吹雪（前景花瓣）：2 片水彩櫻花瓣輕輕從球前方飄掠過去
+          const petSp = getCosmeticElem('petal');
+          for (let i = 0; i < 2; i++) {
+            const life = ((t * 0.38 + i * 0.5 + 0.18) % 1 + 1) % 1;
+            const px = x + r * 1.2 - life * r * 2.4 + Math.sin(life * 5.0 + i * 2) * r * 0.22;
+            const py = y - r * 1.05 + life * r * 2.15;
+            const sz = r * (1.02 + i * 0.20);
+            c.save();
+            c.globalAlpha = Math.pow(Math.sin(life * Math.PI), 0.72) * 0.95;
+            c.translate(px, py);
+            c.rotate(-life * 2.8 + i * 2.1);
+            c.drawImage(petSp, -sz * 0.5, -sz * 0.5, sz, sz);
+            c.restore();
+          }
+          c.globalAlpha = 1;
+        } else if (kind === 'star') {
+          // ✨ 星河（前景動態星環下半弧＋沿環飛掠球前的流星亮點＋6 顆呼吸眨眼四角星光）
+          const tilt = -0.36 + Math.sin(t * 1.1) * 0.14;
+          const rx = r * (1.64 + 0.05 * Math.sin(t * 1.8));
+          const ry = r * (0.66 + 0.04 * Math.cos(t * 1.4));
+          const cometA = ((t * 2.15) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+          c.save();
+          c.translate(x, y);
+          c.rotate(tilt);
+          c.globalAlpha = 0.34;
+          c.strokeStyle = '#fbbf24';
+          c.lineWidth = Math.max(4.8, r * 0.28);
+          c.beginPath();
+          c.ellipse(0, 0, rx, ry, 0, 0, Math.PI);
+          c.stroke();
+          c.globalAlpha = 0.80 + 0.16 * Math.sin(t * 2.2);
+          c.strokeStyle = '#fef08a';
+          c.lineWidth = Math.max(2.0, r * 0.115);
+          c.stroke();
+          // Shooting-star comet sweep gliding across the front half (0 .. PI)
+          if (cometA < Math.PI) {
+            const tailStart = Math.max(0, cometA - 0.95);
+            c.lineCap = 'round';
+            c.globalAlpha = 0.96;
+            c.strokeStyle = '#ffffff';
+            c.lineWidth = Math.max(2.6, r * 0.155);
+            c.beginPath();
+            c.ellipse(0, 0, rx, ry, 0, tailStart, cometA);
+            c.stroke();
+            const cx0 = Math.cos(cometA) * rx, cy0 = Math.sin(cometA) * ry;
+            const sWhite = getCosmeticElem('star_white');
+            const gSz = r * 1.05;
+            c.globalAlpha = 1;
+            c.drawImage(sWhite, cx0 - gSz * 0.5, cy0 - gSz * 0.5, gSz, gSz);
+          }
+          c.restore();
+
+          const sGold = getCosmeticElem('star_gold');
+          const sWhite = getCosmeticElem('star_white');
+          for (let i = 0; i < 6; i++) {
+            const tw = 0.22 + 0.78 * Math.max(0, Math.sin(t * 2.2 + i * 1.15));
+            const glow = Math.pow(tw, 1.5);
+            const ang = t * 0.38 + i * 1.05;
+            const dist = r * (1.16 + (i % 2) * 0.34);
+            const sx = x + Math.cos(ang) * dist;
+            const sy = y + Math.sin(ang) * dist * 0.85;
+            const sz = r * (0.65 + glow * 0.72);
+            c.globalAlpha = glow * 0.98;
+            c.drawImage(i % 2 === 0 ? sGold : sWhite, sx - sz * 0.5, sy - sz * 0.5, sz, sz);
+          }
+          c.globalAlpha = 1;
+        } else if (kind === 'rainbow') {
+          // 🌈 7 淺色漸變（前景 4 顆錯落漂浮的柔光微泡，隨當前淺色慢慢過渡，不整齊排隊）
+          const flow = ((t * 0.65) % 7 + 7) % 7;
+          const curIdx = Math.floor(flow);
+          const motes = [
+            { spd: 0.48, off: 0.3,  rMul: 1.18, sMul: 0.62 },
+            { spd: -0.34, off: 2.1, rMul: 1.38, sMul: 0.50 },
+            { spd: 0.61, off: 4.0,  rMul: 1.26, sMul: 0.44 },
+            { spd: -0.42, off: 5.3, rMul: 1.44, sMul: 0.56 }
+          ];
+          for (let i = 0; i < motes.length; i++) {
+            const m = motes[i];
+            const ang = t * m.spd + m.off;
+            const drift = Math.sin(t * 1.9 + i * 2.1) * r * 0.16;
+            const dist = r * m.rMul + drift;
+            const bx = x + Math.cos(ang) * dist;
+            const by = y + Math.sin(ang) * dist;
+            const tw = 0.45 + 0.55 * Math.sin(t * 2.1 + i * 1.7);
+            const sz = r * m.sMul * (0.85 + tw * 0.3);
+            c.globalAlpha = tw * 0.88;
+            // Tint with current or adjacent pastel color for unified dreamy harmony
+            c.drawImage(getCosmeticElem(`prism_${(curIdx + (i % 2)) % 5}`), bx - sz * 0.5, by - sz * 0.5, sz, sz);
+          }
+          c.globalAlpha = 1;
+        } else if (kind === 'ice') {
+          // ❄️ 冰晶雪舞（前景）：3 片細雪輕盈掠過球體前方飄落，營造立體包覆感
+          const sf = getCosmeticElem('snowflake');
+          for (let i = 0; i < 3; i++) {
+            const life = ((t * 0.54 + i * 0.333 + 0.18) % 1 + 1) % 1;
+            const sx = x + (i - 1) * r * 0.78 + Math.sin(life * 4.4 + i * 2.1) * r * 0.26;
+            const sy = y - r * 1.35 + life * r * 2.75;
+            const sz = r * (0.66 + (i % 2) * 0.18);
+            c.save();
+            c.globalAlpha = Math.pow(Math.sin(life * Math.PI), 0.72) * 0.92;
+            c.translate(sx, sy);
+            c.rotate(-life * 2.6 + i * 1.7);
+            c.drawImage(sf, -sz * 0.5, -sz * 0.5, sz, sz);
+            c.restore();
+          }
+          c.globalAlpha = 1;
+        } else if (kind === 'bubble') {
+          for (let i = 0; i < 5; i++) {
+            const life = ((t * 0.52 + i * 0.2) % 1 + 1) % 1;
+            const bx = x + Math.sin(life * 5.2 + i * 1.9) * r * 1.05;
+            const by = y + r * 0.9 - life * r * 2.35;
+            const sz = r * (0.55 + (i % 3) * 0.16);
+            c.globalAlpha = Math.sin(life * Math.PI) * 0.92;
+            c.drawImage(getCosmeticElem(`prism_${i % 5}`), bx - sz * 0.5, by - sz * 0.5, sz, sz);
+          }
+          c.globalAlpha = 1;
+        } else if (kind === 'heart') {
+          const hs = getCosmeticElem('heart_el');
+          for (let i = 0; i < 4; i++) {
+            const life = ((t * 0.55 + i * 0.25) % 1 + 1) % 1;
+            const hx = x + Math.sin(life * 4.4 + i * 2.2) * r * 1.12;
+            const hy = y + r * 0.80 - life * r * 2.35;
+            const sz = r * (0.98 + Math.sin(life * Math.PI) * 0.34);
+            c.globalAlpha = Math.sin(life * Math.PI) * 0.96;
+            c.drawImage(hs, hx - sz * 0.5, hy - sz * 0.5, sz, sz);
+          }
+          c.globalAlpha = 1;
+        } else if (kind === 'butterfly') {
+          const bf = getCosmeticElem('butterfly_el');
+          for (let i = 0; i < 3; i++) {
+            const ang = t * 1.25 + i * ((Math.PI * 2) / 3);
+            const dist = r * (1.34 + 0.14 * Math.sin(t * 3.1 + i * 2));
+            const bx = x + Math.cos(ang) * dist;
+            const by = y + Math.sin(ang) * dist * 0.78;
+            const flap = 0.62 + 0.38 * Math.abs(Math.sin(t * 9.5 + i * 2));
+            const sz = r * 0.95;
+            c.save();
+            c.globalAlpha = 0.96;
+            c.translate(bx, by);
+            c.rotate(Math.cos(ang) * 0.35);
+            c.scale(flap, 1);
+            c.drawImage(bf, -sz * 0.5, -sz * 0.5, sz, sz);
+            c.restore();
+          }
+          c.globalAlpha = 1;
+        } else if (kind === 'moon') {
+          const mn = getCosmeticElem('moon_el');
+          const st = getCosmeticElem('star_white');
+          const ang = t * 1.1;
+          const mx = x + Math.cos(ang) * r * 1.38;
+          const my = y + Math.sin(ang) * r * 1.12;
+          const msz = r * 0.92;
+          c.globalAlpha = 0.96;
+          c.drawImage(mn, mx - msz * 0.5, my - msz * 0.5, msz, msz);
+          for (let i = 0; i < 3; i++) {
+            const sa = ang + 1.6 + i * 1.45;
+            const sx = x + Math.cos(sa) * r * 1.28;
+            const sy = y + Math.sin(sa) * r * 1.1;
+            const ssz = r * (0.55 + 0.25 * Math.sin(t * 3.2 + i));
+            c.drawImage(st, sx - ssz * 0.5, sy - ssz * 0.5, ssz, ssz);
+          }
+          c.globalAlpha = 1;
+        } else if (kind === 'dragon') {
+          const sWhite = getCosmeticElem('star_white');
+          for (let i = 0; i < 2; i++) {
+            const ang = t * 2.9 + i * Math.PI;
+            const dx = x + Math.cos(ang) * r * 1.36;
+            const dy = y + Math.sin(ang) * r * 1.36;
+            const sz = r * 0.82;
+            c.globalAlpha = 0.94;
+            c.drawImage(sWhite, dx - sz * 0.5, dy - sz * 0.5, sz, sz);
+          }
+          c.globalAlpha = 1;
+        }
+      }
+
+      // Pre-rendered colored ball body sprites (replaces 4 vector arc draws per ball with 1 fast drawImage!)
+      const ballSpriteCache = new Map();
+      function getBallSprite(color, isHeavy = false) {
+        const key = `${color}|${isHeavy ? 1 : 0}`;
+        let sp = ballSpriteCache.get(key);
+        if (!sp) {
+          if (ballSpriteCache.size > 80) ballSpriteCache.clear();
+          const sz = 64, c = 32, r = 27;
+          sp = document.createElement('canvas');
+          sp.width = sz; sp.height = sz;
+          const g = sp.getContext('2d');
+          g.beginPath();
+          g.arc(c, c, r, 0, Math.PI * 2);
+          g.fillStyle = color;
+          g.fill();
+          g.lineWidth = isHeavy ? 6.5 : 3.8;
+          g.strokeStyle = isHeavy ? '#94a3b8' : '#ffffff';
+          g.stroke();
+          // Gloss highlight
+          g.beginPath();
+          g.arc(c - r * 0.3, c - r * 0.3, r * 0.28, 0, Math.PI * 2);
+          g.fillStyle = 'rgba(255,255,255,0.45)';
+          g.fill();
+          // Eyes
+          g.fillStyle = '#0f172a';
+          g.beginPath();
+          g.arc(c - r * 0.28, c - r * 0.05, r * 0.145, 0, Math.PI * 2);
+          g.arc(c + r * 0.28, c - r * 0.05, r * 0.145, 0, Math.PI * 2);
+          g.fill();
+          ballSpriteCache.set(key, sp);
+        }
+        return sp;
+      }
+
+      function getMockPreviewAvatar() {
+        if (_mockAvatarCanvas) return _mockAvatarCanvas;
+        const sz = 128, c = 64;
+        const oc = document.createElement('canvas');
+        oc.width = sz; oc.height = sz;
+        const g = oc.getContext('2d');
+        g.save();
+        g.beginPath(); g.arc(c, c, 62, 0, Math.PI * 2); g.clip();
+        // Colorful busy anime-style Twitch portrait background
+        const bg = g.createLinearGradient(0, 0, sz, sz);
+        bg.addColorStop(0, '#38bdf8');
+        bg.addColorStop(0.5, '#c084fc');
+        bg.addColorStop(1, '#fb7185');
+        g.fillStyle = bg; g.fillRect(0, 0, sz, sz);
+        // Hair & shoulders silhouette
+        g.fillStyle = '#312e81';
+        g.beginPath(); g.arc(c, 58, 42, Math.PI, Math.PI * 2); g.fill();
+        g.fillRect(c - 42, 54, 84, 52);
+        // Shoulders/outfit
+        g.fillStyle = '#f8fafc';
+        g.beginPath(); g.ellipse(c, 118, 44, 28, 0, 0, Math.PI * 2); g.fill();
+        // Anime face
+        g.fillStyle = '#ffedd5';
+        g.beginPath(); g.arc(c, 64, 28, 0, Math.PI * 2); g.fill();
+        // Bangs
+        g.fillStyle = '#4338ca';
+        g.beginPath();
+        g.moveTo(c - 30, 56); g.quadraticCurveTo(c - 12, 34, c, 52);
+        g.quadraticCurveTo(c + 14, 34, c + 30, 56);
+        g.quadraticCurveTo(c, 28, c - 30, 56); g.fill();
+        // Eyes & smile
+        g.fillStyle = '#1e1b4b';
+        g.beginPath(); g.arc(c - 11, 66, 4.2, 0, Math.PI * 2); g.arc(c + 11, 66, 4.2, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#ffffff';
+        g.beginPath(); g.arc(c - 12.5, 64.5, 1.5, 0, Math.PI * 2); g.arc(c + 9.5, 64.5, 1.5, 0, Math.PI * 2); g.fill();
+        g.strokeStyle = '#fb7185'; g.lineWidth = 2.4;
+        g.beginPath(); g.arc(c, 74, 5, 0.2, Math.PI - 0.2); g.stroke();
+        g.restore();
+        _mockAvatarCanvas = oc;
+        return oc;
+      }
+
+
+      // App state
+      const state = {
+        hat: 'devil',
+        body: 'scarf',
+        trail: 'star',
+        colorIdx: 0,
+        avatarMode: 'color', // 'color' | 'mock' | 'upload'
+        uploadedAvatarCanvas: null,
+        viewerName: '觀眾球球',
+        bgMode: 'night', // 'night' | 'meadow' | 'light'
+        activeTab: 'all'
+      };
+
+      // Load initial state from URL hash (#hat=...&body=...&trail=...&color=...&name=...) or localStorage
+      function loadInitialState() {
+        try {
+          const rawSaved = localStorage.getItem('miso_cosmetic_preview_v1');
+          if (rawSaved) {
+            const parsed = JSON.parse(rawSaved);
+            if (parsed && typeof parsed === 'object') {
+              if (parsed.hat === '' || SHOP_HATS.some(x => x.id === parsed.hat)) state.hat = parsed.hat;
+              if (parsed.body === '' || SHOP_BODIES.some(x => x.id === parsed.body)) state.body = parsed.body;
+              if (parsed.trail === '' || SHOP_TRAILS.some(x => x.id === parsed.trail)) state.trail = parsed.trail;
+              if (Number.isInteger(parsed.colorIdx)) state.colorIdx = ((parsed.colorIdx % PALETTE.length) + PALETTE.length) % PALETTE.length;
+              if (typeof parsed.viewerName === 'string' && parsed.viewerName.trim()) state.viewerName = parsed.viewerName.trim().slice(0, 20);
+            }
+          }
+        } catch (_) {}
+
+        try {
+          const hash = (window.location.hash || '').replace(/^#/, '');
+          if (hash) {
+            const params = new URLSearchParams(hash);
+            if (params.has('hat')) {
+              const v = params.get('hat') || '';
+              state.hat = SHOP_HATS.some(x => x.id === v) ? v : '';
+            }
+            if (params.has('body')) {
+              const v = params.get('body') || '';
+              state.body = SHOP_BODIES.some(x => x.id === v) ? v : '';
+            }
+            if (params.has('trail')) {
+              const v = params.get('trail') || '';
+              state.trail = SHOP_TRAILS.some(x => x.id === v) ? v : '';
+            }
+            if (params.has('color')) {
+              const ci = parseInt(params.get('color'), 10);
+              if (!isNaN(ci)) state.colorIdx = ((ci % PALETTE.length) + PALETTE.length) % PALETTE.length;
+            }
+            if (params.has('name')) {
+              const nm = (params.get('name') || '').trim().slice(0, 20);
+              if (nm) state.viewerName = nm;
+            }
+          }
+        } catch (_) {}
+      }
+
+      function persistState() {
+        try {
+          localStorage.setItem('miso_cosmetic_preview_v1', JSON.stringify({
+            hat: state.hat,
+            body: state.body,
+            trail: state.trail,
+            colorIdx: state.colorIdx,
+            viewerName: state.viewerName
+          }));
+        } catch (_) {}
+      }
+
+      // Toast helper
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast-bar');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('opacity-0', 'translate-y-2');
+        el.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.add('opacity-0', 'translate-y-2');
+          el.classList.remove('opacity-100', 'translate-y-0');
+        }, 2100);
+      }
+
+      function copyText(text, successMsg) {
+        const fallback = () => {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (_) {}
+          document.body.removeChild(ta);
+          showToast(successMsg || `已複製：${text}`);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast(successMsg || `已複製：${text}`))
+            .catch(fallback);
+        } else {
+          fallback();
+        }
+      }
+
+      // Render category grids
+      function renderCatalog() {
+        const makeGrid = (items, slot, containerId) => {
+          const box = document.getElementById(containerId);
+          if (!box) return;
+          box.innerHTML = items.map(item => {
+            const active = state[slot] === item.id;
+            const buyCmd = item.cmds[0];
+            return `
+              <button type="button" data-slot="${slot}" data-id="${item.id}"
+                class="item-card ${active ? 'is-active' : ''} text-left p-3 rounded-2xl bg-slate-900/85 hover:bg-slate-800/90 border border-slate-700/80 cursor-pointer flex flex-col justify-between gap-2">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-2xl leading-none">${item.icon}</span>
+                  ${active
+                    ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-400 text-slate-950">穿戴中</span>'
+                    : `<span class="text-xs font-bold text-amber-300/90">${item.price} 🪙</span>`
+                  }
+                </div>
+                <div>
+                  <div class="text-sm font-extrabold text-white leading-snug">${item.name}</div>
+                  <div class="text-[11px] font-mono text-slate-400 mt-0.5">${buyCmd}</div>
+                </div>
+              </button>
+            `;
+          }).join('');
+        };
+        makeGrid(SHOP_HATS, 'hat', 'grid-hat');
+        makeGrid(SHOP_BODIES, 'body', 'grid-body');
+        makeGrid(SHOP_TRAILS, 'trail', 'grid-trail');
+
+        // Apply active category filter
+        document.getElementById('sec-hat').classList.toggle('hidden', state.activeTab !== 'all' && state.activeTab !== 'hat');
+        document.getElementById('sec-body').classList.toggle('hidden', state.activeTab !== 'all' && state.activeTab !== 'body');
+        document.getElementById('sec-trail').classList.toggle('hidden', state.activeTab !== 'all' && state.activeTab !== 'trail');
+      }
+
+      function renderEquippedSummary() {
+        const hatObj = SHOP_HATS.find(x => x.id === state.hat) || null;
+        const bodyObj = SHOP_BODIES.find(x => x.id === state.body) || null;
+        const trailObj = SHOP_TRAILS.find(x => x.id === state.trail) || null;
+        const total = (hatObj ? hatObj.price : 0) + (bodyObj ? bodyObj.price : 0) + (trailObj ? trailObj.price : 0);
+
+        const badge = document.getElementById('total-cost-badge');
+        if (badge) badge.textContent = `合計 ${total} 🪙`;
+
+        const rows = [
+          { label: '👑 頭部', obj: hatObj },
+          { label: '🧣 身體', obj: bodyObj },
+          { label: '✨ 光環', obj: trailObj }
+        ];
+
+        const wrap = document.getElementById('equipped-summary');
+        if (!wrap) return;
+        wrap.innerHTML = rows.map(row => {
+          if (!row.obj) {
+            return `
+              <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-900/60 border border-slate-800/80 text-xs">
+                <span class="font-bold text-slate-400">${row.label}</span>
+                <span class="text-slate-500">未穿戴</span>
+              </div>
+            `;
+          }
+          const cmd = row.obj.cmds[0];
+          return `
+            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-700/70 text-xs">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="font-bold text-slate-400 shrink-0">${row.label}</span>
+                <span class="font-extrabold text-white truncate">${row.obj.icon} ${row.obj.name}</span>
+              </div>
+              <button type="button" data-copy="${cmd}" class="shrink-0 px-2.5 py-1 rounded-lg font-mono font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-400/30 cursor-pointer transition">
+                ${cmd} 📋
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderSwatches() {
+        const wrap = document.getElementById('color-swatches');
+        if (!wrap) return;
+        wrap.innerHTML = PALETTE.map((col, idx) => `
+          <button type="button" data-color-idx="${idx}" aria-label="顏色 ${idx + 1}"
+            class="swatch-btn ${state.colorIdx === idx ? 'is-active' : ''} w-7 h-7 rounded-full cursor-pointer transition border border-white/25"
+            style="background:${col};"></button>
+        `).join('');
+      }
+
+      function renderModeButtons() {
+        const map = [
+          ['mode-color', state.avatarMode === 'color'],
+          ['mode-mock', state.avatarMode === 'mock'],
+          ['mode-upload-lbl', state.avatarMode === 'upload']
+        ];
+        map.forEach(([id, active]) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.classList.toggle('bg-violet-600', active);
+          el.classList.toggle('text-white', active);
+          el.classList.toggle('bg-slate-800', !active);
+          el.classList.toggle('text-slate-300', !active);
+        });
+      }
+
+      function renderBgButtons() {
+        document.querySelectorAll('.bg-btn').forEach(btn => {
+          const active = btn.dataset.bg === state.bgMode;
+          btn.classList.toggle('bg-indigo-600', active);
+          btn.classList.toggle('text-white', active);
+          btn.classList.toggle('text-slate-400', !active);
+        });
+      }
+
+      function renderAllUI() {
+        renderCatalog();
+        renderEquippedSummary();
+        renderSwatches();
+        renderModeButtons();
+        renderBgButtons();
+        persistState();
+      }
+
+      // Animated 60 FPS Preview Canvas Renderer (exact game layering + smart nametag lift!)
+      const canvas = document.getElementById('preview-canvas');
+      const ctx = canvas.getContext('2d');
+
+      function drawPreviewFrame(nowMs) {
+        const pw = canvas.width, ph = canvas.height;
+        const t = nowMs * 0.001;
+        ctx.clearRect(0, 0, pw, ph);
+
+        // Backdrop
+        if (state.bgMode === 'night') {
+          const bg = ctx.createLinearGradient(0, 0, 0, ph);
+          bg.addColorStop(0, '#0f172a');
+          bg.addColorStop(0.62, '#1e1b4b');
+          bg.addColorStop(1, '#114232');
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, pw, ph);
+          ctx.fillStyle = 'rgba(253, 224, 71, 0.11)';
+          ctx.beginPath();
+          ctx.ellipse(pw * 0.5, ph * 0.80, 120, 26, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (state.bgMode === 'meadow') {
+          const bg = ctx.createLinearGradient(0, 0, 0, ph);
+          bg.addColorStop(0, '#1e3a5f');
+          bg.addColorStop(0.50, '#166534');
+          bg.addColorStop(1, '#14532d');
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, pw, ph);
+          ctx.fillStyle = 'rgba(134, 239, 172, 0.16)';
+          ctx.beginPath();
+          ctx.ellipse(pw * 0.5, ph * 0.80, 125, 26, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          const bg = ctx.createLinearGradient(0, 0, 0, ph);
+          bg.addColorStop(0, '#f8fafc');
+          bg.addColorStop(0.65, '#e2e8f0');
+          bg.addColorStop(1, '#cbd5e1');
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, pw, ph);
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.08)';
+          ctx.beginPath();
+          ctx.ellipse(pw * 0.5, ph * 0.80, 118, 24, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        const bob = Math.sin(t * 3.0) * 6.0;
+        const cx = pw * 0.5;
+        const cy = ph * 0.57 + bob;
+        const r = 56;
+
+        // Ground shadow
+        ctx.fillStyle = state.bgMode === 'light' ? 'rgba(15, 23, 42, 0.18)' : 'rgba(0, 0, 0, 0.40)';
+        ctx.beginPath();
+        ctx.ellipse(cx, ph * 0.80, Math.max(36, 52 - bob * 0.6), 11, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 1. Back aura
+        if (state.trail) {
+          ctx.save();
+          drawCosmeticAura(ctx, state.trail, cx, cy, r, nowMs, 0.4, 'back', false);
+          ctx.restore();
+        }
+        // 2. Back body (wings / cape)
+        if (state.body) {
+          drawBodyOnBall(ctx, state.body, 'back', cx, cy, r);
+        }
+        // 3. Ball body (plain color OR mock avatar OR user uploaded avatar)
+        const baseColor = PALETTE[state.colorIdx % PALETTE.length] || '#f43f5e';
+        if (state.avatarMode === 'upload' && state.uploadedAvatarCanvas) {
+          ctx.drawImage(state.uploadedAvatarCanvas, cx - r, cy - r, r * 2, r * 2);
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = baseColor;
+          ctx.stroke();
+        } else if (state.avatarMode === 'mock') {
+          ctx.drawImage(getMockPreviewAvatar(), cx - r, cy - r, r * 2, r * 2);
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = baseColor;
+          ctx.stroke();
+        } else {
+          const spR = r * (32 / 27);
+          ctx.drawImage(getBallSprite(baseColor, false), cx - spR, cy - spR, spR * 2, spR * 2);
+        }
+        // 4. Front aura
+        if (state.trail) {
+          ctx.save();
+          drawCosmeticAura(ctx, state.trail, cx, cy, r, nowMs, 0.4, 'front', false);
+          ctx.restore();
+        }
+        // 5. Front body (scarf / bowtie / cape clasp)
+        if (state.body) {
+          drawBodyOnBall(ctx, state.body, 'front', cx, cy, r);
+        }
+        // 6. Head accessory
+        if (state.hat) {
+          drawHatOnBall(ctx, state.hat, cx, cy, r);
+        }
+
+        // 7. Smart-lifted Viewer Nametag (exact same hatLift rules as live game!)
+        const label = (state.viewerName || '觀眾球球').trim() || '觀眾球球';
+        let hatLift = 0;
+        if (state.hat) {
+          if (state.hat === 'ribbon') hatLift = 0;
+          else if (state.hat === 'wizard') hatLift = Math.round(r * 1.18);
+          else if (state.hat === 'halo' || state.hat === 'crown' || state.hat === 'fox' || state.hat === 'sprout') hatLift = Math.round(r * 0.86);
+          else hatLift = Math.round(r * 0.64);
+        }
+        ctx.font = '800 18px "Inter", "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const tw = Math.min(260, ctx.measureText(label).width);
+        const boxW = tw + 24;
+        const boxH = 28;
+        const by = Math.max(12, cy - r - boxH - 10 - hatLift);
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.86)';
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(cx - boxW * 0.5, by, boxW, boxH, 14);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillText(label, cx, by + boxH * 0.5 + 0.5, 240);
+
+        requestAnimationFrame(drawPreviewFrame);
+      }
+
+      // Event wiring
+      document.addEventListener('click', (e) => {
+        const itemBtn = e.target.closest('[data-slot][data-id]');
+        if (itemBtn) {
+          const slot = itemBtn.dataset.slot;
+          const id = itemBtn.dataset.id;
+          state[slot] = (state[slot] === id) ? '' : id;
+          renderAllUI();
+          return;
+        }
+        const clearSlotBtn = e.target.closest('[data-clear-slot]');
+        if (clearSlotBtn) {
+          state[clearSlotBtn.dataset.clearSlot] = '';
+          renderAllUI();
+          return;
+        }
+        const copyBtn = e.target.closest('[data-copy]');
+        if (copyBtn) {
+          copyText(copyBtn.dataset.copy);
+          return;
+        }
+        const swatchBtn = e.target.closest('[data-color-idx]');
+        if (swatchBtn) {
+          state.colorIdx = parseInt(swatchBtn.dataset.colorIdx, 10) || 0;
+          renderAllUI();
+          return;
+        }
+        const tabBtn = e.target.closest('[data-tab]');
+        if (tabBtn) {
+          state.activeTab = tabBtn.dataset.tab;
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('is-active', b === tabBtn));
+          renderCatalog();
+          return;
+        }
+        const bgBtn = e.target.closest('[data-bg]');
+        if (bgBtn) {
+          state.bgMode = bgBtn.dataset.bg;
+          renderBgButtons();
+          return;
+        }
+      });
+
+      document.getElementById('btn-random').addEventListener('click', () => {
+        state.hat = SHOP_HATS[Math.floor(Math.random() * SHOP_HATS.length)].id;
+        state.body = SHOP_BODIES[Math.floor(Math.random() * SHOP_BODIES.length)].id;
+        state.trail = SHOP_TRAILS[Math.floor(Math.random() * SHOP_TRAILS.length)].id;
+        state.colorIdx = Math.floor(Math.random() * PALETTE.length);
+        renderAllUI();
+        showToast('🎲 已隨機搭配一套新造型！');
+      });
+
+      document.getElementById('btn-clear').addEventListener('click', () => {
+        state.hat = '';
+        state.body = '';
+        state.trail = '';
+        renderAllUI();
+        showToast('↺ 已清空所有穿搭');
+      });
+
+      document.getElementById('btn-copy-all').addEventListener('click', () => {
+        const cmds = [];
+        const h = SHOP_HATS.find(x => x.id === state.hat);
+        const b = SHOP_BODIES.find(x => x.id === state.body);
+        const tr = SHOP_TRAILS.find(x => x.id === state.trail);
+        if (h) cmds.push(h.cmds[0]);
+        if (b) cmds.push(b.cmds[0]);
+        if (tr) cmds.push(tr.cmds[0]);
+        if (!cmds.length) {
+          showToast('請先點選至少一個外觀再複製指令喔！');
+          return;
+        }
+        copyText(cmds.join('\n'), `✅ 已複製 ${cmds.length} 條購買指令，貼到 Twitch 聊天室即可！`);
+      });
+
+      document.getElementById('btn-share').addEventListener('click', () => {
+        const params = new URLSearchParams();
+        params.set('hat', state.hat);
+        params.set('body', state.body);
+        params.set('trail', state.trail);
+        params.set('color', String(state.colorIdx));
+        if (state.viewerName && state.viewerName !== '觀眾球球') params.set('name', state.viewerName);
+        const hashStr = '#' + params.toString();
+        try { history.replaceState(null, '', hashStr); } catch (_) {}
+        const url = window.location.href.split('#')[0] + hashStr;
+        copyText(url, '🔗 已複製這套穿搭的分享連結！');
+      });
+
+      document.getElementById('viewer-name-input').addEventListener('input', (e) => {
+        state.viewerName = e.target.value.slice(0, 20);
+        persistState();
+      });
+
+      document.getElementById('mode-color').addEventListener('click', () => {
+        state.avatarMode = 'color';
+        renderModeButtons();
+      });
+
+      document.getElementById('mode-mock').addEventListener('click', () => {
+        state.avatarMode = 'mock';
+        renderModeButtons();
+      });
+
+      document.getElementById('avatar-file-input').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const oc = document.createElement('canvas');
+            oc.width = 160; oc.height = 160;
+            const g = oc.getContext('2d');
+            g.beginPath();
+            g.arc(80, 80, 80, 0, Math.PI * 2);
+            g.clip();
+            const side = Math.min(img.width, img.height);
+            const sx = (img.width - side) * 0.5;
+            const sy = (img.height - side) * 0.5;
+            g.drawImage(img, sx, sy, side, side, 0, 0, 160, 160);
+            state.uploadedAvatarCanvas = oc;
+            state.avatarMode = 'upload';
+            renderModeButtons();
+            showToast('📷 已套用你的頭貼！');
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // Boot
+      loadInitialState();
+      document.getElementById('viewer-name-input').value = state.viewerName;
+      renderAllUI();
+      requestAnimationFrame(drawPreviewFrame);
+    })();
+  </script>
+</body>
+</html>
