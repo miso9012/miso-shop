@@ -96,10 +96,9 @@
               </div>
               <div>
                 <span class="block text-[11px] font-bold text-slate-400 mb-1">球體外觀模式</span>
-                <div class="grid grid-cols-3 gap-1">
+                <div class="grid grid-cols-2 gap-1.5">
                   <button id="mode-color" type="button" class="mode-btn px-2 py-2 rounded-xl text-xs font-bold bg-violet-600 text-white cursor-pointer transition">🎨 純色</button>
-                  <button id="mode-mock" type="button" class="mode-btn px-2 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer transition">🖼️ 模擬</button>
-                  <label for="avatar-file-input" id="mode-upload-lbl" class="mode-btn px-2 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer transition text-center block">📷 上傳</label>
+                  <label for="avatar-file-input" id="mode-upload-lbl" class="mode-btn px-2 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer transition text-center block">📷 上傳頭貼</label>
                   <input id="avatar-file-input" type="file" accept="image/*" class="hidden" />
                 </div>
               </div>
@@ -1656,7 +1655,7 @@
         body: 'scarf',
         trail: 'star',
         colorIdx: 0,
-        avatarMode: 'color', // 'color' | 'mock' | 'upload'
+        avatarMode: 'color', // 'color' | 'upload'
         uploadedAvatarCanvas: null,
         viewerName: '觀眾球球',
         bgMode: 'night', // 'night' | 'meadow' | 'light'
@@ -1845,7 +1844,6 @@
       function renderModeButtons() {
         const map = [
           ['mode-color', state.avatarMode === 'color'],
-          ['mode-mock', state.avatarMode === 'mock'],
           ['mode-upload-lbl', state.avatarMode === 'upload']
         ];
         map.forEach(([id, active]) => {
@@ -1946,13 +1944,6 @@
         const baseColor = PALETTE[state.colorIdx % PALETTE.length] || '#f43f5e';
         if (state.avatarMode === 'upload' && state.uploadedAvatarCanvas) {
           ctx.drawImage(state.uploadedAvatarCanvas, cx - r, cy - r, r * 2, r * 2);
-          ctx.beginPath();
-          ctx.arc(cx, cy, r, 0, Math.PI * 2);
-          ctx.lineWidth = 4;
-          ctx.strokeStyle = baseColor;
-          ctx.stroke();
-        } else if (state.avatarMode === 'mock') {
-          ctx.drawImage(getMockPreviewAvatar(), cx - r, cy - r, r * 2, r * 2);
           ctx.beginPath();
           ctx.arc(cx, cy, r, 0, Math.PI * 2);
           ctx.lineWidth = 4;
@@ -2100,11 +2091,6 @@
 
       document.getElementById('mode-color').addEventListener('click', () => {
         state.avatarMode = 'color';
-        renderModeButtons();
-      });
-
-      document.getElementById('mode-mock').addEventListener('click', () => {
-        state.avatarMode = 'mock';
         renderModeButtons();
       });
 
