@@ -56,7 +56,7 @@
             <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">派對球球試衣間</h1>
             <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-violet-500/20 text-violet-200 border border-violet-400/30">Twitch 互動外觀預覽</span>
           </div>
-          <p class="text-xs sm:text-sm text-slate-400 mt-0.5">自由混搭頭部、身體與外圈光環，滿意後一鍵複製聊天室購買指令！</p>
+          <p class="text-xs sm:text-sm text-slate-400 mt-0.5">自由混搭商店造型與扭蛋限定時裝，滿意後一鍵複製聊天室指令！</p>
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-2">
@@ -138,6 +138,7 @@
               <button type="button" data-copy="!脫帽" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 cursor-pointer transition">!脫帽</button>
               <button type="button" data-copy="!脫衣" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 cursor-pointer transition">!脫衣</button>
               <button type="button" data-copy="!無光環" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 cursor-pointer transition">!無光環</button>
+              <button type="button" data-copy="!扭蛋" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/50 cursor-pointer transition">🎰 !扭蛋</button>
               <button type="button" data-copy="!全脫" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800/90 hover:bg-slate-700 text-rose-300 border border-slate-700/80 cursor-pointer transition">!全脫</button>
             </div>
           </div>
@@ -148,10 +149,11 @@
       <section class="lg:col-span-7 space-y-4">
         <!-- Category Filter Tabs -->
         <div class="glass-card rounded-2xl p-2 flex flex-wrap items-center gap-1.5" id="category-tabs">
-          <button type="button" data-tab="all" class="tab-btn is-active flex-1 min-w-[74px] py-2 px-3 rounded-xl text-xs sm:text-sm font-bold border border-transparent cursor-pointer transition">全部 (24)</button>
-          <button type="button" data-tab="hat" class="tab-btn flex-1 min-w-[74px] py-2 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-800/80 border border-transparent cursor-pointer transition">👑 頭部 (11)</button>
-          <button type="button" data-tab="body" class="tab-btn flex-1 min-w-[74px] py-2 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-800/80 border border-transparent cursor-pointer transition">🧣 身體 (5)</button>
-          <button type="button" data-tab="trail" class="tab-btn flex-1 min-w-[74px] py-2 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-800/80 border border-transparent cursor-pointer transition">✨ 光環 (8)</button>
+          <button type="button" data-tab="all" class="tab-btn is-active flex-1 min-w-[64px] py-2 px-2.5 rounded-xl text-xs sm:text-sm font-bold border border-transparent cursor-pointer transition">全部 (31)</button>
+          <button type="button" data-tab="hat" class="tab-btn flex-1 min-w-[64px] py-2 px-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-800/80 border border-transparent cursor-pointer transition">👑 頭部 (11)</button>
+          <button type="button" data-tab="body" class="tab-btn flex-1 min-w-[64px] py-2 px-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-800/80 border border-transparent cursor-pointer transition">🧣 身體 (5)</button>
+          <button type="button" data-tab="trail" class="tab-btn flex-1 min-w-[64px] py-2 px-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-800/80 border border-transparent cursor-pointer transition">✨ 光環 (8)</button>
+          <button type="button" data-tab="gacha" class="tab-btn flex-1 min-w-[74px] py-2 px-2.5 rounded-xl text-xs sm:text-sm font-bold text-amber-200 hover:bg-slate-800/80 border border-transparent cursor-pointer transition">🎰 扭蛋限定 (7)</button>
         </div>
 
         <!-- Hats Section -->
@@ -189,11 +191,23 @@
           </div>
           <div id="grid-trail" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
         </div>
+
+        <!-- Gacha Exclusive Section -->
+        <div id="sec-gacha" class="glass-card rounded-3xl p-4 sm:p-5 border border-amber-400/25">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h2 class="text-base font-extrabold text-amber-200 flex flex-wrap items-center gap-2">
+              <span>🎰 扭蛋限定時裝</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300">!扭蛋 300 🪙（含銘謝惠顧・10抽保底）</span>
+            </h2>
+            <button type="button" data-copy="!扭蛋" class="text-xs font-bold text-amber-300 hover:text-amber-200 cursor-pointer transition">📋 複製 !扭蛋</button>
+          </div>
+          <div id="grid-gacha" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+        </div>
       </section>
     </main>
 
     <footer class="mt-8 text-center text-xs text-slate-500">
-      派對球球外觀試衣間 · 所有頭飾、身體與光環皆與實況互動遊戲盒 100% 同步繪製
+      派對球球外觀試衣間 · 所有商店與扭蛋限定時裝皆與實況互動遊戲盒 100% 同步繪製
     </footer>
   </div>
 
@@ -256,6 +270,19 @@
         { id: 'bubble',    icon: '🫧', name: '泡泡光環', price: 350, cmds: ['!買泡泡', '!用泡泡', '!泡泡'] },
         { id: 'heart',     icon: '💖', name: '愛心光環', price: 350, cmds: ['!買愛心', '!用愛心', '!愛心'] }
       ];
+
+      const GACHA_ITEMS = [
+        { id: 'g_cybervisor',  slot: 'hat',   rarity: 'R',   icon: '🕶️', name: '賽博護目鏡',   price: 0, gacha: true, cmds: ['!戴護目鏡'] },
+        { id: 'g_moonhorn',    slot: 'hat',   rarity: 'R',   icon: '🌙', name: '星月雙角',     price: 0, gacha: true, cmds: ['!戴星月'] },
+        { id: 'g_music',       slot: 'trail', rarity: 'R',   icon: '🎵', name: '霓虹音符光環', price: 0, gacha: true, cmds: ['!用音符'] },
+        { id: 'g_fairywing',   slot: 'body',  rarity: 'SR',  icon: '🦋', name: '精靈蝶翼',     price: 0, gacha: true, cmds: ['!穿蝶翼'] },
+        { id: 'g_magiccircle', slot: 'trail', rarity: 'SR',  icon: '🔮', name: '魔法陣光環',   price: 0, gacha: true, cmds: ['!用魔法陣'] },
+        { id: 'g_dragonwing',  slot: 'body',  rarity: 'SSR', icon: '🐉', name: '黃金龍翼',     price: 0, gacha: true, cmds: ['!穿龍翼'] },
+        { id: 'g_galaxy',      slot: 'trail', rarity: 'SSR', icon: '🌌', name: '銀河星雲光環', price: 0, gacha: true, cmds: ['!用銀河'] }
+      ];
+      const ALL_HATS = [...SHOP_HATS, ...GACHA_ITEMS.filter(x => x.slot === 'hat')];
+      const ALL_BODIES = [...SHOP_BODIES, ...GACHA_ITEMS.filter(x => x.slot === 'body')];
+      const ALL_TRAILS = [...SHOP_TRAILS, ...GACHA_ITEMS.filter(x => x.slot === 'trail')];
 
       const HAT_LEGACY_MAP = {
         '👑': 'crown', '😇': 'halo', '🎀': 'ribbon',
@@ -719,6 +746,182 @@
           g.closePath();
           g.fill(); g.stroke();
           g.restore();
+        } else if (id === 'g_cybervisor') {
+          // 🕶️ 賽博護目鏡 (R): Luxury Mecha-Cyberpunk Holographic Visor + Twin Glowing Ear-Fins
+          const vy = cy - R * 0.22;
+          g.save();
+          // Twin swept holographic mecha ear-fins / antennae on left & right temples
+          const drawEarFin = (dir) => {
+            g.save();
+            g.translate(cx + dir * 40, vy + 1);
+            g.scale(dir, 1);
+            // Glowing outer energy fin
+            g.shadowColor = '#22d3ee';
+            g.shadowBlur = 10;
+            const fg = g.createLinearGradient(0, 2, 24, -30);
+            fg.addColorStop(0, '#0284c7');
+            fg.addColorStop(0.5, '#22d3ee');
+            fg.addColorStop(1, '#f472b6');
+            g.fillStyle = fg;
+            g.strokeStyle = '#0f172a';
+            g.lineWidth = 2.2;
+            g.beginPath();
+            g.moveTo(0, -5);
+            g.lineTo(18, -32);
+            g.lineTo(25, -24);
+            g.lineTo(11, -3);
+            g.lineTo(22, -8);
+            g.lineTo(18, 2);
+            g.lineTo(2, 7);
+            g.closePath();
+            g.fill(); g.stroke();
+            g.shadowBlur = 0;
+            // Crisp cyan circuit slit inside fin
+            g.strokeStyle = '#cffafe';
+            g.lineWidth = 1.6;
+            g.beginPath();
+            g.moveTo(5, -6); g.lineTo(17, -25);
+            g.stroke();
+            g.restore();
+          };
+          drawEarFin(-1); drawEarFin(1);
+
+          // Outer dark-titanium mecha brow armor frame
+          g.fillStyle = '#0f172a';
+          g.strokeStyle = '#38bdf8';
+          g.lineWidth = 2.2;
+          g.beginPath();
+          g.moveTo(cx - 45, vy - 8);
+          g.lineTo(cx - 22, vy - 18);
+          g.lineTo(cx + 22, vy - 18);
+          g.lineTo(cx + 45, vy - 8);
+          g.lineTo(cx + 40, vy + 13);
+          g.lineTo(cx + 15, vy + 19);
+          g.lineTo(cx, vy + 10);
+          g.lineTo(cx - 15, vy + 19);
+          g.lineTo(cx - 40, vy + 13);
+          g.closePath();
+          g.fill(); g.stroke();
+
+          // Iridescent triple-stop holographic visor glass
+          g.shadowColor = '#22d3ee';
+          g.shadowBlur = 12;
+          const vg = g.createLinearGradient(cx - 41, vy - 14, cx + 41, vy + 14);
+          vg.addColorStop(0, '#06b6d4');
+          vg.addColorStop(0.32, '#3b82f6');
+          vg.addColorStop(0.65, '#a855f7');
+          vg.addColorStop(1, '#ec4899');
+          g.fillStyle = vg;
+          g.beginPath();
+          g.moveTo(cx - 40, vy - 5);
+          g.quadraticCurveTo(cx, vy - 16, cx + 40, vy - 5);
+          g.lineTo(cx + 36, vy + 11);
+          g.quadraticCurveTo(cx + 14, vy + 16, cx, vy + 7);
+          g.quadraticCurveTo(cx - 14, vy + 16, cx - 36, vy + 11);
+          g.closePath();
+          g.fill();
+          g.shadowBlur = 0;
+
+          // Subtle cyber HUD micro-reticle & top neon rim
+          g.strokeStyle = 'rgba(207, 250, 254, 0.72)';
+          g.lineWidth = 1.6;
+          g.beginPath();
+          g.moveTo(cx - 37, vy - 5); g.quadraticCurveTo(cx, vy - 14, cx + 37, vy - 5);
+          g.stroke();
+          // Tiny HUD corner brackets inside glass
+          g.strokeStyle = 'rgba(255, 255, 255, 0.75)';
+          g.lineWidth = 1.5;
+          g.beginPath();
+          g.moveTo(cx - 28, vy - 2); g.lineTo(cx - 28, vy + 5); g.lineTo(cx - 22, vy + 5);
+          g.moveTo(cx + 28, vy - 2); g.lineTo(cx + 28, vy + 5); g.lineTo(cx + 22, vy + 5);
+          g.stroke();
+
+          // Armored temple energy hubs
+          g.fillStyle = '#0f172a';
+          g.strokeStyle = '#67e8f9';
+          g.lineWidth = 2.2;
+          g.beginPath();
+          g.arc(cx - 42, vy + 1, 6.2, 0, Math.PI * 2);
+          g.arc(cx + 42, vy + 1, 6.2, 0, Math.PI * 2);
+          g.fill(); g.stroke();
+          g.restore();
+        } else if (id === 'g_moonhorn') {
+          // 🌙 星月雙角 (R): Celestial Astral Crown, Grand Crystalline Horns & Gold Filigree Chains
+          const drawMoonHorn = (dir) => {
+            g.save();
+            g.translate(cx, cy);
+            g.scale(dir, 1);
+            // Grand sweeping crystalline cosmic horn
+            g.shadowColor = '#a78bfa';
+            g.shadowBlur = 8;
+            const hg = g.createLinearGradient(14, -36, 52, -82);
+            hg.addColorStop(0, '#1e1b4b');
+            hg.addColorStop(0.38, '#4f46e5');
+            hg.addColorStop(0.75, '#a855f7');
+            hg.addColorStop(1, '#f5d0fe');
+            g.fillStyle = hg;
+            g.strokeStyle = '#1e1b4b';
+            g.lineWidth = 2.6;
+            g.beginPath();
+            g.moveTo(13, -38);
+            g.bezierCurveTo(26, -50, 44, -68, 36, -86);
+            g.bezierCurveTo(56, -70, 56, -40, 36, -24);
+            g.quadraticCurveTo(25, -34, 13, -38);
+            g.closePath();
+            g.fill(); g.stroke();
+            g.shadowBlur = 0;
+
+            // Inner crystalline facet gleam
+            g.strokeStyle = 'rgba(245, 208, 254, 0.72)';
+            g.lineWidth = 1.8;
+            g.beginPath();
+            g.moveTo(26, -42);
+            g.quadraticCurveTo(42, -56, 39, -76);
+            g.stroke();
+
+            // Double ornate golden filigree cuffs wrapping the horn
+            g.strokeStyle = '#fde047';
+            g.lineWidth = 2.8;
+            g.beginPath();
+            g.moveTo(21, -35); g.quadraticCurveTo(33, -41, 41, -33);
+            g.moveTo(29, -46); g.quadraticCurveTo(39, -51, 46, -45);
+            g.stroke();
+
+            // Hanging delicate golden star-chain draping from horn cuff
+            g.strokeStyle = '#facc15';
+            g.lineWidth = 1.5;
+            g.beginPath();
+            g.moveTo(39, -35);
+            g.quadraticCurveTo(48, -22, 43, -10);
+            g.stroke();
+            g.fillStyle = '#fef08a';
+            g.beginPath(); g.arc(43, -9, 2.8, 0, Math.PI * 2); g.fill();
+            g.restore();
+          };
+          drawMoonHorn(-1); drawMoonHorn(1);
+
+          // Ornate golden astral brow tiara connecting the horns
+          g.save();
+          const ty = cy - R + 2;
+          g.strokeStyle = '#fde047';
+          g.lineWidth = 3.2;
+          g.beginPath();
+          g.moveTo(cx - 32, ty + 6);
+          g.quadraticCurveTo(cx, ty - 7, cx + 32, ty + 6);
+          g.stroke();
+          // Center sapphire-star jewel on tiara
+          g.fillStyle = '#38bdf8';
+          g.strokeStyle = '#fef08a';
+          g.lineWidth = 2;
+          g.beginPath();
+          g.moveTo(cx, ty - 9);
+          g.lineTo(cx + 6, ty - 1);
+          g.lineTo(cx, ty + 6);
+          g.lineTo(cx - 6, ty - 1);
+          g.closePath();
+          g.fill(); g.stroke();
+          g.restore();
+          // Floating crescent moon, rotating constellation halo & twinkling stars are rendered live in drawHatOnBall()
         } else {
           return null;
         }
@@ -727,11 +930,371 @@
         return oc;
       }
 
-      function drawHatOnBall(targetCtx, hatKey, x, y, r) {
+      // Pre-baked offscreen animated parts for Gacha-exclusive cosmetics (ZERO per-frame gradients!)
+      const gachaAnimPartCache = {};
+      function getGachaAnimPart(key) {
+        if (gachaAnimPartCache[key]) return gachaAnimPartCache[key];
+        const oc = document.createElement('canvas');
+        const g = oc.getContext('2d');
+        g.lineJoin = 'round'; g.lineCap = 'round';
+
+        if (key === 'g_moonhorn_moon') {
+          // 52x52 radiant golden-pearl crescent moon centered at (26, 26)
+          oc.width = 52; oc.height = 52;
+          const cx = 26, cy = 26;
+          g.save();
+          g.shadowColor = '#fde047';
+          g.shadowBlur = 11;
+          const mg = g.createLinearGradient(cx - 14, cy - 14, cx + 14, cy + 14);
+          mg.addColorStop(0, '#fffbeb');
+          mg.addColorStop(0.5, '#fde047');
+          mg.addColorStop(1, '#d97706');
+          g.fillStyle = mg;
+          g.strokeStyle = '#92400e';
+          g.lineWidth = 2;
+          g.beginPath();
+          g.arc(cx, cy, 14, 0.36, Math.PI * 1.66);
+          g.quadraticCurveTo(cx - 2.5, cy, cx + Math.cos(0.36) * 14, cy + Math.sin(0.36) * 14);
+          g.closePath();
+          g.fill(); g.stroke();
+          g.restore();
+        } else if (key === 'g_moonhorn_halo') {
+          // 68x68 delicate golden celestial constellation ring centered at (34, 34)
+          oc.width = 68; oc.height = 68;
+          const c = 34;
+          g.save();
+          g.strokeStyle = 'rgba(253, 224, 71, 0.72)';
+          g.lineWidth = 1.6;
+          g.beginPath(); g.arc(c, c, 25, 0, Math.PI * 2); g.stroke();
+          g.setLineDash([4, 4]);
+          g.strokeStyle = 'rgba(224, 231, 255, 0.78)';
+          g.lineWidth = 1.2;
+          g.beginPath(); g.arc(c, c, 20, 0, Math.PI * 2); g.stroke();
+          g.setLineDash([]);
+          g.fillStyle = '#fef9c3';
+          for (let i = 0; i < 8; i++) {
+            const a = (i * Math.PI * 2) / 8;
+            g.beginPath();
+            g.arc(c + Math.cos(a) * 25, c + Math.sin(a) * 25, i % 2 === 0 ? 2.4 : 1.5, 0, Math.PI * 2);
+            g.fill();
+          }
+          g.restore();
+        } else if (key === 'g_fairywing_single') {
+          // 92x112 Exquisite Stained-Glass Crystal Fairy Butterfly Wing, shoulder pivot at (16, 54)
+          oc.width = 92; oc.height = 112;
+          g.save();
+          g.translate(16, 54);
+          // Outer luminous pastel aura glow
+          g.shadowColor = 'rgba(192, 132, 252, 0.72)';
+          g.shadowBlur = 10;
+          // Upper grand stained-glass iridescent wing
+          const ug = g.createLinearGradient(0, -44, 68, 10);
+          ug.addColorStop(0, 'rgba(34, 211, 238, 0.92)');
+          ug.addColorStop(0.35, 'rgba(129, 140, 248, 0.90)');
+          ug.addColorStop(0.70, 'rgba(217, 70, 239, 0.90)');
+          ug.addColorStop(1, 'rgba(251, 113, 133, 0.92)');
+          g.fillStyle = ug;
+          g.strokeStyle = '#f8fafc';
+          g.lineWidth = 2.6;
+          g.beginPath();
+          g.moveTo(-4, 2);
+          g.bezierCurveTo(10, -48, 66, -50, 62, -8);
+          g.bezierCurveTo(58, 12, 24, 17, -4, 6);
+          g.closePath();
+          g.fill(); g.stroke();
+          g.shadowBlur = 0;
+
+          // Delicate crystal stained-glass inner petal cells (upper wing)
+          g.strokeStyle = 'rgba(255, 255, 255, 0.68)';
+          g.lineWidth = 1.5;
+          g.beginPath();
+          g.moveTo(2, 1); g.bezierCurveTo(22, -24, 42, -32, 57, -24);
+          g.moveTo(3, 3); g.bezierCurveTo(24, -10, 44, -12, 59, -7);
+          g.moveTo(4, 4); g.quadraticCurveTo(28, 6, 48, 5);
+          g.moveTo(28, -22); g.quadraticCurveTo(36, -12, 30, 5);
+          g.stroke();
+
+          // Lower graceful swallowtail fairy wing with delicate trailing tail-tip
+          const lg = g.createLinearGradient(0, 4, 46, 48);
+          lg.addColorStop(0, 'rgba(99, 102, 241, 0.90)');
+          lg.addColorStop(0.55, 'rgba(232, 121, 249, 0.88)');
+          lg.addColorStop(1, 'rgba(103, 232, 249, 0.90)');
+          g.fillStyle = lg;
+          g.strokeStyle = '#f8fafc';
+          g.lineWidth = 2.3;
+          g.beginPath();
+          g.moveTo(-2, 6);
+          g.bezierCurveTo(28, 6, 48, 24, 34, 42);
+          g.quadraticCurveTo(38, 52, 26, 54);
+          g.quadraticCurveTo(24, 44, 16, 44);
+          g.bezierCurveTo(3, 44, -5, 26, -2, 6);
+          g.closePath();
+          g.fill(); g.stroke();
+
+          // Inner lower wing veins
+          g.strokeStyle = 'rgba(255, 255, 255, 0.62)';
+          g.lineWidth = 1.3;
+          g.beginPath();
+          g.moveTo(3, 10); g.quadraticCurveTo(22, 18, 30, 36);
+          g.moveTo(2, 13); g.quadraticCurveTo(14, 24, 18, 39);
+          g.stroke();
+
+          // Jeweled glowing fairy eyespots (ocelli) & pearl lace rim dots
+          const drawGemSpot = (gx, gy, gr, core) => {
+            g.fillStyle = 'rgba(255, 255, 255, 0.92)';
+            g.beginPath(); g.arc(gx, gy, gr, 0, Math.PI * 2); g.fill();
+            g.fillStyle = core;
+            g.beginPath(); g.arc(gx, gy, gr * 0.56, 0, Math.PI * 2); g.fill();
+            g.fillStyle = '#ffffff';
+            g.beginPath(); g.arc(gx - gr * 0.25, gy - gr * 0.25, gr * 0.24, 0, Math.PI * 2); g.fill();
+          };
+          drawGemSpot(44, -20, 6.2, '#38bdf8');
+          drawGemSpot(26, -30, 3.8, '#fef08a');
+          drawGemSpot(22, 27, 4.6, '#f472b6');
+
+          // Delicate pearl-gold scalloped edge shimmer dots
+          g.fillStyle = '#fef9c3';
+          [[55, -14, 1.8], [52, -3, 1.7], [44, 5, 1.6], [33, 34, 1.7], [26, 47, 1.9]].forEach(([dx, dy, dr]) => {
+            g.beginPath(); g.arc(dx, dy, dr, 0, Math.PI * 2); g.fill();
+          });
+          g.restore();
+        } else if (key === 'g_dragonwing_single') {
+          // 110x124 Sovereign Molten-Gold Armored Dragon Wing, shoulder pivot at (16, 66)
+          oc.width = 110; oc.height = 124;
+          g.save();
+          g.translate(16, 66);
+          // Radiant golden sovereign outer glow
+          g.shadowColor = 'rgba(250, 204, 21, 0.65)';
+          g.shadowBlur = 11;
+
+          // Secondary lower/inner golden wing crest layer for dramatic depth
+          const sg = g.createLinearGradient(0, -10, 44, 48);
+          sg.addColorStop(0, '#fde047');
+          sg.addColorStop(0.55, '#ea580c');
+          sg.addColorStop(1, '#7f1d1d');
+          g.fillStyle = sg;
+          g.strokeStyle = '#451a03';
+          g.lineWidth = 2.4;
+          g.beginPath();
+          g.moveTo(-4, 12);
+          g.lineTo(42, 22);
+          g.quadraticCurveTo(28, 36, 30, 50);
+          g.quadraticCurveTo(12, 38, 8, 52);
+          g.quadraticCurveTo(0, 34, -4, 22);
+          g.closePath();
+          g.fill(); g.stroke();
+
+          // Main grand molten-gold-to-crimson dragon wing membrane
+          const mg = g.createLinearGradient(0, -56, 86, 46);
+          mg.addColorStop(0, '#fef9c3');
+          mg.addColorStop(0.28, '#facc15');
+          mg.addColorStop(0.62, '#ea580c');
+          mg.addColorStop(0.88, '#b91c1c');
+          mg.addColorStop(1, '#450a0a');
+          g.fillStyle = mg;
+          g.strokeStyle = '#451a03';
+          g.lineWidth = 3.0;
+          g.beginPath();
+          g.moveTo(-4, 4);
+          g.lineTo(20, -44);
+          g.lineTo(84, -58);
+          g.quadraticCurveTo(64, -22, 76, 0);
+          g.quadraticCurveTo(50, 6, 56, 32);
+          g.quadraticCurveTo(30, 22, 28, 46);
+          g.quadraticCurveTo(8, 26, -4, 18);
+          g.closePath();
+          g.fill(); g.stroke();
+          g.shadowBlur = 0;
+
+          // Luminous molten-gold inner rune-vein highlights along membrane cells
+          g.strokeStyle = 'rgba(254, 249, 195, 0.45)';
+          g.lineWidth = 1.6;
+          g.beginPath();
+          g.moveTo(14, -24); g.quadraticCurveTo(38, -26, 65, -24);
+          g.moveTo(12, -10); g.quadraticCurveTo(32, -6, 54, 8);
+          g.moveTo(10, 4);   g.quadraticCurveTo(22, 12, 34, 26);
+          g.stroke();
+
+          // Armored gleaming gold wing-bone spine (two-tone bevel)
+          g.strokeStyle = '#b45309';
+          g.lineWidth = 6.8;
+          g.beginPath();
+          g.moveTo(-2, 4); g.lineTo(20, -43); g.lineTo(83, -57);
+          g.stroke();
+          g.strokeStyle = '#fef08a';
+          g.lineWidth = 3.6;
+          g.beginPath();
+          g.moveTo(-2, 4); g.lineTo(20, -43); g.lineTo(83, -57);
+          g.stroke();
+
+          // Engraved golden armor chevrons along upper bone ridge
+          g.fillStyle = '#fffbeb';
+          g.strokeStyle = '#92400e';
+          g.lineWidth = 1.4;
+          // Main ivory-gold elbow claw + wingtip spur
+          g.beginPath();
+          g.moveTo(17, -44); g.lineTo(11, -60); g.lineTo(27, -47); g.closePath();
+          g.fill(); g.stroke();
+          g.beginPath();
+          g.moveTo(79, -56); g.lineTo(91, -62); g.lineTo(83, -50); g.closePath();
+          g.fill(); g.stroke();
+          // Ruby gem socket at wing elbow armor joint
+          g.fillStyle = '#ef4444';
+          g.strokeStyle = '#fef08a';
+          g.lineWidth = 1.6;
+          g.beginPath(); g.arc(20, -42, 4.2, 0, Math.PI * 2); g.fill(); g.stroke();
+
+          // Gleaming golden structural wing ribs with bright tips
+          g.strokeStyle = 'rgba(254, 240, 138, 0.88)';
+          g.lineWidth = 2.6;
+          g.beginPath();
+          g.moveTo(20, -42); g.lineTo(73, -1);
+          g.moveTo(20, -42); g.lineTo(53, 29);
+          g.moveTo(20, -42); g.lineTo(26, 43);
+          g.stroke();
+          g.restore();
+        }
+
+        gachaAnimPartCache[key] = oc;
+        return oc;
+      }
+
+      function drawFourPointStar(c, sx, sy, rad) {
+        c.beginPath();
+        c.moveTo(sx, sy - rad);
+        c.quadraticCurveTo(sx, sy, sx + rad, sy);
+        c.quadraticCurveTo(sx, sy, sx, sy + rad);
+        c.quadraticCurveTo(sx, sy, sx - rad, sy);
+        c.quadraticCurveTo(sx, sy, sx, sy - rad);
+        c.closePath();
+        c.fill();
+      }
+
+      function drawHatOnBall(targetCtx, hatKey, x, y, r, nowMs, phase) {
         const sp = getHatVectorSprite(hatKey);
         if (!sp) return;
         const scale = r / 44;
         targetCtx.drawImage(sp, x - 80 * scale, y - 96 * scale, 160 * scale, 160 * scale);
+
+        if (hatKey === 'g_cybervisor') {
+          const t = ((typeof nowMs === 'number' ? nowMs : performance.now()) * 0.001) + (phase || 0);
+          const vy = y - r * 0.22;
+          targetCtx.save();
+          // Clip live holographic scanner beams cleanly inside visor glass
+          targetCtx.beginPath();
+          targetCtx.moveTo(x - 40 * scale, vy - 5 * scale);
+          targetCtx.quadraticCurveTo(x, vy - 16 * scale, x + 40 * scale, vy - 5 * scale);
+          targetCtx.lineTo(x + 36 * scale, vy + 11 * scale);
+          targetCtx.quadraticCurveTo(x + 14 * scale, vy + 16 * scale, x, vy + 7 * scale);
+          targetCtx.quadraticCurveTo(x - 14 * scale, vy + 16 * scale, x - 36 * scale, vy + 11 * scale);
+          targetCtx.closePath();
+          targetCtx.clip();
+
+          // Primary + echo diagonal holographic HUD laser sweep
+          const sweep = ((t * 0.92) % 1.0);
+          const sx = x + (-56 + sweep * 112) * scale;
+          targetCtx.fillStyle = 'rgba(103, 232, 249, 0.36)';
+          targetCtx.beginPath();
+          targetCtx.moveTo(sx - 10 * scale, vy - 20 * scale);
+          targetCtx.lineTo(sx + 6 * scale, vy - 20 * scale);
+          targetCtx.lineTo(sx - 5 * scale, vy + 22 * scale);
+          targetCtx.lineTo(sx - 21 * scale, vy + 22 * scale);
+          targetCtx.closePath();
+          targetCtx.fill();
+
+          targetCtx.fillStyle = 'rgba(255, 255, 255, 0.86)';
+          targetCtx.beginPath();
+          targetCtx.moveTo(sx - 1 * scale, vy - 20 * scale);
+          targetCtx.lineTo(sx + 3.5 * scale, vy - 20 * scale);
+          targetCtx.lineTo(sx - 7.5 * scale, vy + 22 * scale);
+          targetCtx.lineTo(sx - 12 * scale, vy + 22 * scale);
+          targetCtx.closePath();
+          targetCtx.fill();
+          targetCtx.restore();
+
+          // Floating holographic side HUD chevrons & pulsing temple cores
+          const pulse = 0.45 + 0.55 * Math.sin(t * 5.2);
+          const hudDrift = Math.sin(t * 3.4) * 3.0 * scale;
+          targetCtx.save();
+          targetCtx.lineCap = 'round';
+          targetCtx.lineJoin = 'round';
+          for (let dir = -1; dir <= 1; dir += 2) {
+            // Pulsing temple core
+            targetCtx.fillStyle = `rgba(103, 232, 249, ${(0.5 + 0.5 * pulse).toFixed(2)})`;
+            targetCtx.beginPath();
+            targetCtx.arc(x + dir * 42 * scale, vy + 1 * scale, (3.6 + 1.6 * pulse) * scale, 0, Math.PI * 2);
+            targetCtx.fill();
+
+            // Twin floating holographic HUD chevrons outside ear-fins
+            const hx = x + dir * (58 * scale + Math.abs(hudDrift));
+            const hy = vy - 10 * scale + Math.cos(t * 2.8 + dir) * 2.2 * scale;
+            targetCtx.strokeStyle = `rgba(34, 211, 238, ${(0.45 + 0.5 * pulse).toFixed(2)})`;
+            targetCtx.lineWidth = Math.max(1.5, 2.2 * scale);
+            targetCtx.beginPath();
+            targetCtx.moveTo(hx - dir * 4 * scale, hy - 6 * scale);
+            targetCtx.lineTo(hx + dir * 3 * scale, hy);
+            targetCtx.lineTo(hx - dir * 4 * scale, hy + 6 * scale);
+            targetCtx.stroke();
+
+            targetCtx.strokeStyle = `rgba(244, 114, 182, ${(0.35 + 0.55 * (1 - pulse)).toFixed(2)})`;
+            targetCtx.beginPath();
+            targetCtx.moveTo(hx + dir * 3 * scale, hy - 4 * scale);
+            targetCtx.lineTo(hx + dir * 8.5 * scale, hy);
+            targetCtx.lineTo(hx + dir * 3 * scale, hy + 4 * scale);
+            targetCtx.stroke();
+          }
+          targetCtx.restore();
+        } else if (hatKey === 'g_moonhorn') {
+          const t = ((typeof nowMs === 'number' ? nowMs : performance.now()) * 0.001) + (phase || 0);
+          const haloSp = getGachaAnimPart('g_moonhorn_halo');
+          const moonSp = getGachaAnimPart('g_moonhorn_moon');
+          const bob = Math.sin(t * 2.4) * 3.8 * scale;
+          const tilt = Math.sin(t * 1.7) * 0.14;
+          const my = y - r - 22 * scale + bob;
+
+          // Slowly rotating celestial golden constellation halo behind crescent
+          targetCtx.save();
+          targetCtx.translate(x, my);
+          targetCtx.rotate(t * 0.75);
+          targetCtx.globalAlpha = 0.72 + 0.22 * Math.sin(t * 3.1);
+          const hs = 66 * scale;
+          targetCtx.drawImage(haloSp, -hs * 0.5, -hs * 0.5, hs, hs);
+          targetCtx.restore();
+
+          // Floating golden-pearl crescent moon
+          targetCtx.save();
+          targetCtx.translate(x, my);
+          targetCtx.rotate(tilt);
+          const ms = 50 * scale;
+          targetCtx.drawImage(moonSp, -ms * 0.5, -ms * 0.5, ms, ms);
+          targetCtx.restore();
+
+          // Orbiting tiny luminous star-moonlet + 5 twinkling 4-point celestial sparkles
+          targetCtx.save();
+          const orbA = t * 2.3;
+          const ox = x + Math.cos(orbA) * 24 * scale;
+          const oy = my + Math.sin(orbA) * 11 * scale;
+          targetCtx.fillStyle = '#e0f2fe';
+          drawFourPointStar(targetCtx, ox, oy, 5.2 * scale);
+
+          const stars = [
+            { ox: -28, oy: -12, spd: 4.1, off: 0.0, base: 5.2 },
+            { ox:  28, oy: -10, spd: 3.6, off: 1.4, base: 4.8 },
+            { ox:   0, oy: -26, spd: 4.7, off: 2.8, base: 4.4 },
+            { ox: -16, oy:  12, spd: 3.9, off: 4.1, base: 3.6 },
+            { ox:  17, oy:  11, spd: 4.4, off: 5.3, base: 3.6 }
+          ];
+          for (let i = 0; i < stars.length; i++) {
+            const st = stars[i];
+            const tw = 0.32 + 0.68 * (0.5 + 0.5 * Math.sin(t * st.spd + st.off));
+            const syOff = Math.cos(t * 2.1 + st.off) * 2.4;
+            targetCtx.fillStyle = i % 2 === 0
+              ? `rgba(254, 249, 195, ${(0.48 + 0.52 * tw).toFixed(2)})`
+              : `rgba(224, 231, 255, ${(0.48 + 0.52 * tw).toFixed(2)})`;
+            drawFourPointStar(targetCtx, x + st.ox * scale, my + (st.oy + syOff) * scale, st.base * tw * scale);
+          }
+          targetCtx.restore();
+        }
       }
 
       function getHatSprite(hat) {
@@ -906,17 +1469,199 @@
           g.fill(); g.stroke();
           g.fillStyle = '#fb7185';
           g.beginPath(); g.roundRect(cx - 5, by - 3, 10, 10, 4); g.fill(); g.stroke();
+        } else if (bodyId === 'g_fairywing' && layer === 'back') {
+          drew = true;
+          const drawFairyWing = (dir) => {
+            g.save();
+            g.translate(cx + dir * (R * 0.72), cy - 4);
+            g.scale(dir, 1);
+            const ug = g.createLinearGradient(0, -34, 48, 8);
+            ug.addColorStop(0, 'rgba(56, 189, 248, 0.88)');
+            ug.addColorStop(0.5, 'rgba(192, 132, 252, 0.86)');
+            ug.addColorStop(1, 'rgba(244, 114, 182, 0.88)');
+            g.fillStyle = ug;
+            g.strokeStyle = '#e0e7ff';
+            g.lineWidth = 2.2;
+            g.beginPath();
+            g.moveTo(-4, 2);
+            g.bezierCurveTo(10, -40, 52, -40, 46, -6);
+            g.bezierCurveTo(42, 12, 14, 14, -4, 6);
+            g.closePath();
+            g.fill(); g.stroke();
+            const lg = g.createLinearGradient(0, 4, 34, 34);
+            lg.addColorStop(0, 'rgba(129, 140, 248, 0.86)');
+            lg.addColorStop(1, 'rgba(244, 114, 182, 0.82)');
+            g.fillStyle = lg;
+            g.beginPath();
+            g.moveTo(-2, 6);
+            g.bezierCurveTo(22, 6, 38, 26, 20, 36);
+            g.bezierCurveTo(6, 40, -4, 24, -2, 6);
+            g.closePath();
+            g.fill(); g.stroke();
+            g.fillStyle = 'rgba(255, 255, 255, 0.82)';
+            g.beginPath();
+            g.arc(32, -16, 4.5, 0, Math.PI * 2);
+            g.arc(20, -24, 2.8, 0, Math.PI * 2);
+            g.arc(17, 23, 3.2, 0, Math.PI * 2);
+            g.fill();
+            g.restore();
+          };
+          drawFairyWing(-1); drawFairyWing(1);
+        } else if (bodyId === 'g_dragonwing' && layer === 'front') {
+          drew = true;
+          // Sovereign ornate golden dragon-crest collar with twin mini-wings & ruby medallion
+          const ny = cy + R * 0.65;
+          g.save();
+          // Curved golden collar mantle
+          g.strokeStyle = '#b45309';
+          g.lineWidth = 6.2;
+          g.beginPath();
+          g.moveTo(cx - 29, ny - 6);
+          g.quadraticCurveTo(cx, ny + 10, cx + 29, ny - 6);
+          g.stroke();
+          g.strokeStyle = '#fef08a';
+          g.lineWidth = 3.2;
+          g.beginPath();
+          g.moveTo(cx - 29, ny - 6);
+          g.quadraticCurveTo(cx, ny + 10, cx + 29, ny - 6);
+          g.stroke();
+          // Twin mini golden filigree crest-wings flanking the center gem
+          for (let dir = -1; dir <= 1; dir += 2) {
+            g.fillStyle = '#fde047';
+            g.strokeStyle = '#92400e';
+            g.lineWidth = 1.6;
+            g.beginPath();
+            g.moveTo(cx + dir * 7, ny + 2);
+            g.lineTo(cx + dir * 21, ny - 4);
+            g.lineTo(cx + dir * 16, ny + 6);
+            g.lineTo(cx + dir * 8, ny + 6);
+            g.closePath();
+            g.fill(); g.stroke();
+          }
+          // Center royal crimson-ruby dragon diamond medallion
+          const rg = g.createRadialGradient(cx - 2, ny, 1, cx, ny + 2, 10);
+          rg.addColorStop(0, '#fecaca');
+          rg.addColorStop(0.45, '#ef4444');
+          rg.addColorStop(1, '#7f1d1d');
+          g.fillStyle = rg;
+          g.strokeStyle = '#fef08a';
+          g.lineWidth = 2.6;
+          g.beginPath();
+          g.moveTo(cx, ny - 8);
+          g.lineTo(cx + 9.5, ny + 2);
+          g.lineTo(cx, ny + 12);
+          g.lineTo(cx - 9.5, ny + 2);
+          g.closePath();
+          g.fill(); g.stroke();
+          g.restore();
         }
 
         bodyVectorCache[key] = drew ? oc : null;
         return bodyVectorCache[key];
       }
 
-      function drawBodyOnBall(targetCtx, bodyId, layer, x, y, r) {
+      function drawBodyOnBall(targetCtx, bodyId, layer, x, y, r, nowMs, phase) {
+        const scale = r / 44;
+        if (bodyId === 'g_dragonwing' && layer === 'back') {
+          const t = ((typeof nowMs === 'number' ? nowMs : performance.now()) * 0.001) + (phase || 0);
+          const sp = getGachaAnimPart('g_dragonwing_single');
+          const raw = t * 3.8;
+          const flap = Math.sin(raw - 0.32 * Math.sin(raw));
+          const rot = -0.34 + 0.50 * flap;
+          const sx = 0.78 + 0.24 * Math.cos(raw);
+          const liftY = (-6 - flap * 3.8) * scale;
+          const w = sp.width * scale, h = sp.height * scale;
+          for (let dir = -1; dir <= 1; dir += 2) {
+            targetCtx.save();
+            targetCtx.translate(x + dir * (r * 0.64), y + liftY);
+            targetCtx.scale(dir * sx, 1);
+            targetCtx.rotate(rot);
+            targetCtx.drawImage(sp, -16 * scale, -66 * scale, w, h);
+            targetCtx.restore();
+          }
+          // Rising molten-gold dragon embers & flame sparks drifting from flapping wingtips
+          targetCtx.save();
+          for (let i = 0; i < 6; i++) {
+            const side = i % 2 === 0 ? -1 : 1;
+            const life = ((t * 0.95 + i * 0.166) % 1 + 1) % 1;
+            const ex = x + side * (58 + (i % 3) * 12 + Math.sin(t * 4.2 + i) * 7) * scale;
+            const ey = y + (16 - life * 68) * scale;
+            const alpha = Math.sin(life * Math.PI) * 0.92;
+            const rad = (2.6 + (1 - life) * 2.8) * scale;
+            targetCtx.fillStyle = i % 3 === 0
+              ? `rgba(254, 240, 138, ${alpha.toFixed(2)})`
+              : `rgba(251, 146, 60, ${alpha.toFixed(2)})`;
+            drawFourPointStar(targetCtx, ex, ey, rad * 1.45);
+          }
+          targetCtx.restore();
+          return;
+        }
+        if (bodyId === 'g_fairywing' && layer === 'back') {
+          const t = ((typeof nowMs === 'number' ? nowMs : performance.now()) * 0.001) + (phase || 0);
+          const sp = getGachaAnimPart('g_fairywing_single');
+          const flap = Math.sin(t * 9.6);
+          const rot = -0.18 + 0.30 * flap;
+          const sx = 0.70 + 0.32 * flap;
+          const w = sp.width * scale, h = sp.height * scale;
+          for (let dir = -1; dir <= 1; dir += 2) {
+            targetCtx.save();
+            targetCtx.translate(x + dir * (r * 0.64), y - 5 * scale);
+            targetCtx.scale(dir * sx, 1);
+            targetCtx.rotate(rot);
+            targetCtx.drawImage(sp, -16 * scale, -54 * scale, w, h);
+            targetCtx.restore();
+          }
+          // 6 shimmering iridescent prism fairy-dust sparkles drifting from wings
+          targetCtx.save();
+          const fairyCols = ['186, 230, 253', '249, 168, 212', '254, 240, 138'];
+          for (let i = 0; i < 6; i++) {
+            const side = i < 3 ? -1 : 1;
+            const ph = t * 3.2 + i * 1.15;
+            const tw = 0.32 + 0.68 * (0.5 + 0.5 * Math.sin(ph * 1.8));
+            const mx = x + side * (56 + (i % 3) * 10 + Math.sin(ph) * 9) * scale;
+            const my = y + (-26 + (i % 3) * 24 + Math.cos(ph * 1.3) * 7) * scale;
+            targetCtx.fillStyle = `rgba(${fairyCols[i % 3]}, ${(0.45 + 0.52 * tw).toFixed(2)})`;
+            drawFourPointStar(targetCtx, mx, my, (3.8 + (i % 2) * 1.4) * tw * scale);
+          }
+          targetCtx.restore();
+          return;
+        }
+        if (bodyId === 'g_fairywing' && layer === 'front') {
+          const t = ((typeof nowMs === 'number' ? nowMs : performance.now()) * 0.001) + (phase || 0);
+          // 2 delicate pastel fairy-dust starlight motes floating gently across lower front
+          targetCtx.save();
+          for (let i = 0; i < 2; i++) {
+            const ph = t * 2.2 + i * Math.PI;
+            const tw = 0.4 + 0.6 * (0.5 + 0.5 * Math.sin(t * 5.0 + i * 2.1));
+            const fx = x + Math.cos(ph) * r * 0.92;
+            const fy = y + r * 0.46 + Math.sin(ph * 2) * r * 0.14;
+            targetCtx.fillStyle = i === 0
+              ? `rgba(224, 242, 254, ${(0.5 + 0.48 * tw).toFixed(2)})`
+              : `rgba(251, 207, 232, ${(0.5 + 0.48 * tw).toFixed(2)})`;
+            drawFourPointStar(targetCtx, fx, fy, 4.8 * tw * scale);
+          }
+          targetCtx.restore();
+          return;
+        }
+
         const sp = getBodyVectorSprite(bodyId, layer);
         if (!sp) return;
-        const scale = r / 44;
         targetCtx.drawImage(sp, x - 80 * scale, y - 96 * scale, 160 * scale, 160 * scale);
+
+        if (bodyId === 'g_dragonwing' && layer === 'front') {
+          const t = ((typeof nowMs === 'number' ? nowMs : performance.now()) * 0.001) + (phase || 0);
+          const pulse = 0.5 + 0.5 * Math.sin(t * 4.6);
+          const ny = y + r * 0.65;
+          targetCtx.save();
+          // Pulsing radiant golden-white starlight core on ruby dragon medallion
+          targetCtx.fillStyle = `rgba(254, 249, 195, ${(0.45 + 0.52 * pulse).toFixed(2)})`;
+          drawFourPointStar(targetCtx, x, ny + 2 * scale, (6.5 + 3.8 * pulse) * scale);
+          // Subtle side glint on twin collar wings
+          targetCtx.fillStyle = `rgba(253, 224, 71, ${(0.25 + 0.45 * (1 - pulse)).toFixed(2)})`;
+          drawFourPointStar(targetCtx, x - 16 * scale, ny - 1 * scale, 3.2 * scale);
+          drawFourPointStar(targetCtx, x + 16 * scale, ny - 1 * scale, 3.2 * scale);
+          targetCtx.restore();
+        }
       }
 
       // ============================================================
@@ -940,7 +1685,10 @@
           heart:     ['rgba(255, 228, 230, 0.76)', 'rgba(251, 113, 133, 0.36)', 'rgba(244, 63, 94, 0)'],
           butterfly: ['rgba(237, 233, 254, 0.76)', 'rgba(167, 139, 250, 0.38)', 'rgba(56, 189, 248, 0)'],
           moon:      ['rgba(241, 245, 249, 0.76)', 'rgba(148, 163, 184, 0.34)', 'rgba(99, 102, 241, 0)'],
-          dragon:    ['rgba(209, 250, 229, 0.76)', 'rgba(16, 185, 129, 0.38)', 'rgba(6, 182, 212, 0)']
+          dragon:        ['rgba(209, 250, 229, 0.76)', 'rgba(16, 185, 129, 0.38)', 'rgba(6, 182, 212, 0)'],
+          g_music:       ['rgba(244, 114, 182, 0.72)', 'rgba(56, 189, 248, 0.34)', 'rgba(168, 85, 247, 0)'],
+          g_magiccircle: ['rgba(233, 213, 255, 0.78)', 'rgba(168, 85, 247, 0.42)', 'rgba(79, 70, 229, 0)'],
+          g_galaxy:      ['rgba(245, 208, 254, 0.80)', 'rgba(99, 102, 241, 0.44)', 'rgba(14, 165, 233, 0)']
         }[kind] || ['rgba(254, 243, 199, 0.7)', 'rgba(129, 140, 248, 0.3)', 'rgba(99, 102, 241, 0)'];
         const rg = g.createRadialGradient(c, c, 14, c, c, 45);
         rg.addColorStop(0, pal[0]);
@@ -1124,6 +1872,215 @@
           g.globalCompositeOperation = 'destination-out';
           g.beginPath(); g.arc(c + 5, c - 2, 9.5, 0, Math.PI * 2); g.fill();
           g.globalCompositeOperation = 'source-over';
+        } else if (key === 'note_cyan' || key === 'note_pink' || key === 'note_gold') {
+          const col = key === 'note_cyan' ? '#22d3ee' : (key === 'note_pink' ? '#f472b6' : '#fde047');
+          g.save();
+          g.shadowColor = col;
+          g.shadowBlur = 8;
+          g.fillStyle = col;
+          g.strokeStyle = '#ffffff';
+          g.lineWidth = 1.6;
+          g.lineCap = 'round';
+          if (key === 'note_pink') {
+            // Luminous double beamed eighth-note (♫)
+            g.beginPath();
+            g.ellipse(c - 7, c + 6.5, 4.6, 3.4, -0.3, 0, Math.PI * 2);
+            g.ellipse(c + 4, c + 4.5, 4.6, 3.4, -0.3, 0, Math.PI * 2);
+            g.fill();
+            g.strokeStyle = col;
+            g.lineWidth = 2.6;
+            g.beginPath();
+            g.moveTo(c - 3, c + 5.5); g.lineTo(c - 3, c - 8.5);
+            g.lineTo(c + 8, c - 10.5); g.lineTo(c + 8, c + 3.5);
+            g.stroke();
+            g.strokeStyle = '#ffffff';
+            g.lineWidth = 1.4;
+            g.beginPath(); g.moveTo(c - 3, c - 8.5); g.lineTo(c + 8, c - 10.5); g.stroke();
+          } else {
+            // Glowing single musical note (♪) with white-core sheen
+            g.beginPath(); g.ellipse(c - 4, c + 6, 5.4, 4.0, -0.3, 0, Math.PI * 2); g.fill();
+            g.strokeStyle = col;
+            g.lineWidth = 3.0;
+            g.beginPath();
+            g.moveTo(c + 0.8, c + 5); g.lineTo(c + 0.8, c - 10);
+            g.quadraticCurveTo(c + 9.5, c - 8, c + 10, c - 1);
+            g.stroke();
+            g.fillStyle = '#ffffff';
+            g.beginPath(); g.arc(c - 5.2, c + 5.2, 1.7, 0, Math.PI * 2); g.fill();
+          }
+          g.restore();
+        } else if (key === 'magic_rune_ring') {
+          // 220x220 Grand Outer Arcane Sigil Circle (golden-violet double border + 12 rune ticks + 6-pt hexagram + cardinal moons)
+          const sz2 = 220, c2 = 110;
+          oc.width = sz2; oc.height = sz2;
+          g.save();
+          g.shadowColor = '#c084fc';
+          g.shadowBlur = 10;
+          // Outer golden-violet double rings
+          g.strokeStyle = '#fde047';
+          g.lineWidth = 3.0;
+          g.beginPath(); g.arc(c2, c2, 96, 0, Math.PI * 2); g.stroke();
+          g.strokeStyle = 'rgba(233, 213, 255, 0.92)';
+          g.lineWidth = 2.0;
+          g.beginPath(); g.arc(c2, c2, 84, 0, Math.PI * 2); g.stroke();
+          // 12 arcane rune ticks between outer & inner rings
+          g.strokeStyle = 'rgba(253, 224, 71, 0.85)';
+          g.lineWidth = 2.0;
+          for (let k = 0; k < 12; k++) {
+            const a = (k * Math.PI * 2) / 12;
+            g.beginPath();
+            g.moveTo(c2 + Math.cos(a) * 85, c2 + Math.sin(a) * 85);
+            g.lineTo(c2 + Math.cos(a) * 95, c2 + Math.sin(a) * 95);
+            g.stroke();
+          }
+          // Glowing double hexagram (Star of Magic)
+          g.strokeStyle = '#e879f9';
+          g.lineWidth = 2.6;
+          for (let tri = 0; tri < 2; tri++) {
+            g.beginPath();
+            for (let k = 0; k < 3; k++) {
+              const a = (k * Math.PI * 2) / 3 + tri * (Math.PI / 3);
+              const px = c2 + Math.cos(a) * 83, py = c2 + Math.sin(a) * 83;
+              if (k === 0) g.moveTo(px, py); else g.lineTo(px, py);
+            }
+            g.closePath(); g.stroke();
+          }
+          // 6 glowing golden rune-node medallions on hexagram vertices
+          for (let k = 0; k < 6; k++) {
+            const a = (k * Math.PI * 2) / 6;
+            const nx = c2 + Math.cos(a) * 90, ny = c2 + Math.sin(a) * 90;
+            g.fillStyle = '#3b0764';
+            g.strokeStyle = '#fde047';
+            g.lineWidth = 2.0;
+            g.beginPath(); g.arc(nx, ny, 7.5, 0, Math.PI * 2); g.fill(); g.stroke();
+            g.fillStyle = '#fef9c3';
+            g.beginPath(); g.arc(nx, ny, 3.0, 0, Math.PI * 2); g.fill();
+          }
+          g.restore();
+        } else if (key === 'magic_rune_inner') {
+          // 180x180 Counter-Rotating Inner Alchemical Cyan-Gold Sigil
+          const sz2 = 180, c2 = 90;
+          oc.width = sz2; oc.height = sz2;
+          g.save();
+          g.shadowColor = '#38bdf8';
+          g.shadowBlur = 8;
+          g.strokeStyle = 'rgba(103, 232, 249, 0.88)';
+          g.lineWidth = 2.0;
+          g.setLineDash([7, 5]);
+          g.beginPath(); g.arc(c2, c2, 66, 0, Math.PI * 2); g.stroke();
+          g.setLineDash([]);
+          // Inscribed diamond + rotated square (8-point alchemical star)
+          g.strokeStyle = 'rgba(253, 224, 71, 0.85)';
+          g.lineWidth = 1.8;
+          for (let sq = 0; sq < 2; sq++) {
+            g.beginPath();
+            for (let k = 0; k < 4; k++) {
+              const a = (k * Math.PI * 0.5) + sq * (Math.PI * 0.25);
+              const px = c2 + Math.cos(a) * 62, py = c2 + Math.sin(a) * 62;
+              if (k === 0) g.moveTo(px, py); else g.lineTo(px, py);
+            }
+            g.closePath(); g.stroke();
+          }
+          g.restore();
+        } else if (key === 'galaxy_nebula_disc') {
+          // 240x240 Lush Multi-Arm Cosmic Spiral Nebula Disc (baked once, zero per-frame gradients!)
+          const sz2 = 240, c2 = 120;
+          oc.width = sz2; oc.height = sz2;
+          g.save();
+          // Deep cosmic ambient halo
+          const bg = g.createRadialGradient(c2, c2, 18, c2, c2, 115);
+          bg.addColorStop(0, 'rgba(245, 208, 254, 0.42)');
+          bg.addColorStop(0.45, 'rgba(139, 92, 246, 0.32)');
+          bg.addColorStop(0.78, 'rgba(14, 165, 233, 0.18)');
+          bg.addColorStop(1, 'rgba(15, 23, 42, 0)');
+          g.fillStyle = bg;
+          g.beginPath(); g.arc(c2, c2, 115, 0, Math.PI * 2); g.fill();
+
+          // 3 swirling luminous galaxy spiral arms
+          const armColors = [
+            'rgba(232, 121, 249, 0.44)',
+            'rgba(56, 189, 248, 0.42)',
+            'rgba(253, 224, 71, 0.34)'
+          ];
+          for (let arm = 0; arm < 3; arm++) {
+            const baseA = (arm * Math.PI * 2) / 3;
+            g.strokeStyle = armColors[arm];
+            g.lineCap = 'round';
+            for (let step = 0; step < 26; step++) {
+              const u = step / 25;
+              const a1 = baseA + u * 2.55;
+              const a2 = baseA + (u + 0.06) * 2.55;
+              const rad1 = 30 + u * 78;
+              const rad2 = 30 + (u + 0.06) * 78;
+              g.lineWidth = Math.max(2, (1 - u) * 16 + 3);
+              g.beginPath();
+              g.moveTo(c2 + Math.cos(a1) * rad1, c2 + Math.sin(a1) * rad1);
+              g.lineTo(c2 + Math.cos(a2) * rad2, c2 + Math.sin(a2) * rad2);
+              g.stroke();
+            }
+          }
+          // 42 crisp deterministic micro-stars sprinkled across spiral arms
+          for (let s = 0; s < 42; s++) {
+            const u = ((s * 0.6180339) % 1);
+            const arm = s % 3;
+            const ang = (arm * Math.PI * 2) / 3 + u * 2.7 + Math.sin(s * 7.3) * 0.35;
+            const rad = 36 + u * 74;
+            const sx = c2 + Math.cos(ang) * rad;
+            const sy = c2 + Math.sin(ang) * rad;
+            g.fillStyle = s % 3 === 0 ? '#fef08a' : (s % 3 === 1 ? '#e0f2fe' : '#f5d0fe');
+            g.beginPath(); g.arc(sx, sy, 1.0 + (s % 3) * 0.85, 0, Math.PI * 2); g.fill();
+          }
+          g.restore();
+        } else if (key === 'galaxy_comet') {
+          // 72x26 Blazing shooting star comet pointing right, head at (58, 13)
+          oc.width = 72; oc.height = 26;
+          const tg = g.createLinearGradient(4, 13, 60, 13);
+          tg.addColorStop(0, 'rgba(56, 189, 248, 0)');
+          tg.addColorStop(0.45, 'rgba(192, 132, 252, 0.55)');
+          tg.addColorStop(0.82, 'rgba(103, 232, 249, 0.92)');
+          tg.addColorStop(1, '#ffffff');
+          g.fillStyle = tg;
+          g.beginPath();
+          g.moveTo(4, 13);
+          g.quadraticCurveTo(38, 7, 58, 8.5);
+          g.lineTo(64, 13);
+          g.lineTo(58, 17.5);
+          g.quadraticCurveTo(38, 19, 4, 13);
+          g.closePath();
+          g.fill();
+          g.fillStyle = '#ffffff';
+          g.beginPath(); g.arc(58, 13, 4.2, 0, Math.PI * 2); g.fill();
+        } else if (key === 'planet_el') {
+          // 64x64 Luxury Iridescent Ringed Saturn Planet
+          const sz2 = 64, c2 = 32;
+          oc.width = sz2; oc.height = sz2;
+          g.save();
+          // Back half of planetary rings
+          g.strokeStyle = 'rgba(253, 224, 71, 0.85)';
+          g.lineWidth = 4.0;
+          g.beginPath(); g.ellipse(c2, c2, 25, 8.5, -0.35, Math.PI, Math.PI * 2); g.stroke();
+          g.strokeStyle = 'rgba(103, 232, 249, 0.72)';
+          g.lineWidth = 2.0;
+          g.beginPath(); g.ellipse(c2, c2, 29, 10, -0.35, Math.PI, Math.PI * 2); g.stroke();
+          // Glowing planet sphere
+          g.shadowColor = '#c084fc';
+          g.shadowBlur = 8;
+          const pg = g.createRadialGradient(c2 - 5, c2 - 5, 2, c2, c2, 14);
+          pg.addColorStop(0, '#fef9c3');
+          pg.addColorStop(0.35, '#f0abfc');
+          pg.addColorStop(0.75, '#7e22ce');
+          pg.addColorStop(1, '#1e1b4b');
+          g.fillStyle = pg;
+          g.beginPath(); g.arc(c2, c2, 13, 0, Math.PI * 2); g.fill();
+          g.shadowBlur = 0;
+          // Front half of planetary rings sweeping across planet
+          g.strokeStyle = '#fde047';
+          g.lineWidth = 4.0;
+          g.beginPath(); g.ellipse(c2, c2, 25, 8.5, -0.35, 0, Math.PI); g.stroke();
+          g.strokeStyle = 'rgba(103, 232, 249, 0.85)';
+          g.lineWidth = 2.0;
+          g.beginPath(); g.ellipse(c2, c2, 29, 10, -0.35, 0, Math.PI); g.stroke();
+          g.restore();
         }
         cosmeticElemCache[key] = oc;
         return oc;
@@ -1294,6 +2251,75 @@
             c.beginPath(); c.arc(0, 0, r * 1.32, 0, Math.PI * 1.15); c.stroke();
             c.strokeStyle = 'rgba(34, 211, 238, 0.78)';
             c.beginPath(); c.arc(0, 0, r * 1.48, Math.PI, Math.PI * 2.15); c.stroke();
+            c.restore();
+          } else if (kind === 'g_music') {
+            // 🎵 霓虹音符光環：16 柱環狀霓虹等化器音波＋雙重節拍擴散環！
+            c.save();
+            c.lineCap = 'round';
+            const barColors = ['#22d3ee', '#818cf8', '#e879f9', '#f472b6', '#fde047'];
+            const bars = 16;
+            const baseR = r * 1.14;
+            c.lineWidth = Math.max(2.6, r * 0.12);
+            for (let i = 0; i < bars; i++) {
+              const ang = (i * Math.PI * 2) / bars + t * 0.45;
+              const amp = 0.16 + 0.34 * Math.abs(Math.sin(t * 5.8 + i * 1.15) * Math.cos(t * 2.7 - i * 0.7));
+              const innerR = baseR;
+              const outerR = baseR + r * amp;
+              c.strokeStyle = barColors[i % barColors.length];
+              c.globalAlpha = 0.88;
+              c.beginPath();
+              c.moveTo(x + Math.cos(ang) * innerR, y + Math.sin(ang) * innerR);
+              c.lineTo(x + Math.cos(ang) * outerR, y + Math.sin(ang) * outerR);
+              c.stroke();
+            }
+            // Rhythmic expanding neon beat wave ring
+            const beat = ((t * 1.35) % 1 + 1) % 1;
+            c.globalAlpha = (1 - beat) * 0.65;
+            c.strokeStyle = '#f472b6';
+            c.lineWidth = Math.max(1.8, r * 0.08);
+            c.beginPath(); c.arc(x, y, r * (1.16 + beat * 0.72), 0, Math.PI * 2); c.stroke();
+            c.restore();
+          } else if (kind === 'g_magiccircle') {
+            // 🔮 魔法陣光環：雙層反向旋轉華麗六芒星大魔法陣＋脈動魔力結界！
+            const outerRing = getCosmeticElem('magic_rune_ring');
+            const innerRing = getCosmeticElem('magic_rune_inner');
+            const pulse = 1.0 + 0.04 * Math.sin(t * 3.4);
+            const szOuter = r * 3.95 * pulse;
+            const szInner = r * 3.05;
+            c.save();
+            c.translate(x, y);
+            c.rotate(t * 0.62);
+            c.globalAlpha = 0.94;
+            c.drawImage(outerRing, -szOuter * 0.5, -szOuter * 0.5, szOuter, szOuter);
+            c.restore();
+
+            c.save();
+            c.translate(x, y);
+            c.rotate(-t * 1.05);
+            c.globalAlpha = 0.86;
+            c.drawImage(innerRing, -szInner * 0.5, -szInner * 0.5, szInner, szInner);
+            c.restore();
+          } else if (kind === 'g_galaxy') {
+            // 🌌 銀河星雲光環：全幅三臂漩渦星雲盤＋傾斜 3D 星塵軌道（後弧）！
+            const neb = getCosmeticElem('galaxy_nebula_disc');
+            const sz = r * 4.15;
+            c.save();
+            c.translate(x, y);
+            c.rotate(t * 0.42);
+            c.globalAlpha = 0.92;
+            c.drawImage(neb, -sz * 0.5, -sz * 0.5, sz, sz);
+            c.restore();
+
+            // Back half of 3D tilted cosmic stardust ring
+            c.save();
+            c.translate(x, y);
+            c.rotate(-0.36);
+            c.strokeStyle = 'rgba(192, 132, 252, 0.76)';
+            c.lineWidth = Math.max(3.0, r * 0.14);
+            c.beginPath(); c.ellipse(0, 0, r * 1.72, r * 0.64, 0, Math.PI, Math.PI * 2); c.stroke();
+            c.strokeStyle = 'rgba(103, 232, 249, 0.82)';
+            c.lineWidth = Math.max(1.6, r * 0.07);
+            c.beginPath(); c.ellipse(0, 0, r * 1.84, r * 0.70, 0, Math.PI, Math.PI * 2); c.stroke();
             c.restore();
           }
           c.globalAlpha = 1;
@@ -1558,6 +2584,113 @@
             c.drawImage(st, sx - ssz * 0.5, sy - ssz * 0.5, ssz, ssz);
           }
           c.globalAlpha = 1;
+        } else if (kind === 'g_music') {
+          // Front glowing 3D neon staff ribbon + 6 vibrant dancing musical notes
+          c.save();
+          c.translate(x, y);
+          c.rotate(-0.22);
+          c.strokeStyle = 'rgba(103, 232, 249, 0.72)';
+          c.lineWidth = Math.max(1.6, r * 0.065);
+          c.beginPath(); c.ellipse(0, 0, r * 1.46, r * 0.48, 0, 0.08, Math.PI - 0.08); c.stroke();
+          c.strokeStyle = 'rgba(244, 114, 182, 0.68)';
+          c.beginPath(); c.ellipse(0, 0, r * 1.56, r * 0.54, 0, 0.12, Math.PI - 0.12); c.stroke();
+          c.restore();
+
+          const notes = [getCosmeticElem('note_cyan'), getCosmeticElem('note_pink'), getCosmeticElem('note_gold')];
+          for (let i = 0; i < 6; i++) {
+            const ang = t * 1.45 + i * (Math.PI / 3);
+            const nx = x + Math.cos(ang) * r * 1.44;
+            const ny = y + Math.sin(ang) * r * 0.98 + Math.sin(t * 6.0 + i * 1.3) * r * 0.16;
+            const nsz = r * (0.86 + 0.12 * Math.sin(t * 5.2 + i));
+            c.globalAlpha = 0.96;
+            c.drawImage(notes[i % 3], nx - nsz * 0.5, ny - nsz * 0.5, nsz, nsz);
+          }
+          c.globalAlpha = 1;
+        } else if (kind === 'g_magiccircle') {
+          // 3 orbiting glowing arcane crystal-rune diamonds + 6 rising golden-violet mana sparks
+          c.save();
+          for (let i = 0; i < 3; i++) {
+            const a = t * 1.65 + i * ((Math.PI * 2) / 3);
+            const rx = x + Math.cos(a) * r * 1.42;
+            const ry = y + Math.sin(a) * r * 0.68;
+            const pulse = 0.8 + 0.25 * Math.sin(t * 5.0 + i * 2);
+            const ds = r * 0.24 * pulse;
+            c.fillStyle = i === 0 ? '#fde047' : (i === 1 ? '#e879f9' : '#67e8f9');
+            c.strokeStyle = '#ffffff';
+            c.lineWidth = Math.max(1.2, r * 0.045);
+            c.beginPath();
+            c.moveTo(rx, ry - ds * 1.35);
+            c.lineTo(rx + ds * 0.8, ry);
+            c.lineTo(rx, ry + ds * 1.35);
+            c.lineTo(rx - ds * 0.8, ry);
+            c.closePath();
+            c.fill(); c.stroke();
+          }
+          c.restore();
+
+          const sW = getCosmeticElem('star_white');
+          const sG = getCosmeticElem('star_gold');
+          for (let i = 0; i < 6; i++) {
+            const life = ((t * 0.72 + i * 0.166) % 1 + 1) % 1;
+            const ang = i * 1.05 + t * 0.95;
+            const px = x + Math.cos(ang) * r * 1.32;
+            const py = y + r * 1.05 - life * r * 2.45;
+            const sz = r * (0.50 + (i % 2) * 0.20);
+            c.globalAlpha = Math.sin(life * Math.PI) * 0.96;
+            c.drawImage(i % 2 === 0 ? sG : sW, px - sz * 0.5, py - sz * 0.5, sz, sz);
+          }
+          c.globalAlpha = 1;
+        } else if (kind === 'g_galaxy') {
+          // Front arc of 3D tilted stardust ring + ringed Saturn + 2 blazing shooting comets + 6 starlight flares
+          c.save();
+          c.translate(x, y);
+          c.rotate(-0.36);
+          c.strokeStyle = 'rgba(240, 171, 252, 0.86)';
+          c.lineWidth = Math.max(3.0, r * 0.14);
+          c.beginPath(); c.ellipse(0, 0, r * 1.72, r * 0.64, 0, 0, Math.PI); c.stroke();
+          c.strokeStyle = 'rgba(254, 240, 138, 0.88)';
+          c.lineWidth = Math.max(1.6, r * 0.07);
+          c.beginPath(); c.ellipse(0, 0, r * 1.84, r * 0.70, 0, 0.05, Math.PI - 0.05); c.stroke();
+          c.restore();
+
+          const pl = getCosmeticElem('planet_el');
+          const comet = getCosmeticElem('galaxy_comet');
+          const sG = getCosmeticElem('star_gold');
+          const sW = getCosmeticElem('star_white');
+
+          // Orbiting ringed Saturn
+          const ang = t * 1.05;
+          const px = x + Math.cos(ang) * r * 1.56;
+          const py = y + Math.sin(ang) * r * 0.88;
+          const psz = r * 1.32;
+          c.globalAlpha = 0.99;
+          c.drawImage(pl, px - psz * 0.5, py - psz * 0.5, psz, psz);
+
+          // 2 blazing shooting comets streaking around outer cosmic orbit
+          for (let i = 0; i < 2; i++) {
+            const ca = t * 1.85 + i * Math.PI;
+            const cx2 = x + Math.cos(ca) * r * 1.66;
+            const cy2 = y + Math.sin(ca) * r * 1.06;
+            const tangent = Math.atan2(Math.cos(ca) * 1.06, -Math.sin(ca) * 1.66);
+            const cw = r * 1.45, ch = r * 0.52;
+            c.save();
+            c.translate(cx2, cy2);
+            c.rotate(tangent);
+            c.globalAlpha = 0.94;
+            c.drawImage(comet, -cw * 0.82, -ch * 0.5, cw, ch);
+            c.restore();
+          }
+
+          // 6 twinkling golden & diamond starlight flares
+          for (let i = 0; i < 6; i++) {
+            const sa = -t * 0.78 + i * (Math.PI / 3);
+            const sx = x + Math.cos(sa) * r * (1.28 + (i % 2) * 0.34);
+            const sy = y + Math.sin(sa) * r * 1.12;
+            const ssz = r * (0.56 + 0.30 * Math.sin(t * 4.2 + i * 1.3));
+            c.globalAlpha = 0.94;
+            c.drawImage(i % 2 === 0 ? sG : sW, sx - ssz * 0.5, sy - ssz * 0.5, ssz, ssz);
+          }
+          c.globalAlpha = 1;
         } else if (kind === 'dragon') {
           const sWhite = getCosmeticElem('star_white');
           for (let i = 0; i < 2; i++) {
@@ -1669,9 +2802,9 @@
           if (rawSaved) {
             const parsed = JSON.parse(rawSaved);
             if (parsed && typeof parsed === 'object') {
-              if (parsed.hat === '' || SHOP_HATS.some(x => x.id === parsed.hat)) state.hat = parsed.hat;
-              if (parsed.body === '' || SHOP_BODIES.some(x => x.id === parsed.body)) state.body = parsed.body;
-              if (parsed.trail === '' || SHOP_TRAILS.some(x => x.id === parsed.trail)) state.trail = parsed.trail;
+              if (parsed.hat === '' || ALL_HATS.some(x => x.id === parsed.hat)) state.hat = parsed.hat;
+              if (parsed.body === '' || ALL_BODIES.some(x => x.id === parsed.body)) state.body = parsed.body;
+              if (parsed.trail === '' || ALL_TRAILS.some(x => x.id === parsed.trail)) state.trail = parsed.trail;
               if (Number.isInteger(parsed.colorIdx)) state.colorIdx = ((parsed.colorIdx % PALETTE.length) + PALETTE.length) % PALETTE.length;
               if (typeof parsed.viewerName === 'string' && parsed.viewerName.trim()) state.viewerName = parsed.viewerName.trim().slice(0, 20);
             }
@@ -1684,15 +2817,15 @@
             const params = new URLSearchParams(hash);
             if (params.has('hat')) {
               const v = params.get('hat') || '';
-              state.hat = SHOP_HATS.some(x => x.id === v) ? v : '';
+              state.hat = ALL_HATS.some(x => x.id === v) ? v : '';
             }
             if (params.has('body')) {
               const v = params.get('body') || '';
-              state.body = SHOP_BODIES.some(x => x.id === v) ? v : '';
+              state.body = ALL_BODIES.some(x => x.id === v) ? v : '';
             }
             if (params.has('trail')) {
               const v = params.get('trail') || '';
-              state.trail = SHOP_TRAILS.some(x => x.id === v) ? v : '';
+              state.trail = ALL_TRAILS.some(x => x.id === v) ? v : '';
             }
             if (params.has('color')) {
               const ci = parseInt(params.get('color'), 10);
@@ -1784,20 +2917,51 @@
         makeGrid(SHOP_BODIES, 'body', 'grid-body');
         makeGrid(SHOP_TRAILS, 'trail', 'grid-trail');
 
+        const gachaBox = document.getElementById('grid-gacha');
+        if (gachaBox) {
+          const slotLabels = { hat: '頭部', body: '身體', trail: '光環' };
+          gachaBox.innerHTML = GACHA_ITEMS.map(item => {
+            const active = state[item.slot] === item.id;
+            const rarBadge = item.rarity === 'SSR'
+              ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-400/25 text-amber-200 border border-amber-300/70">🌟 SSR</span>'
+              : (item.rarity === 'SR'
+                ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-purple-500/25 text-purple-200 border border-purple-400/70">🟣 SR</span>'
+                : '<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-sky-500/25 text-sky-200 border border-sky-400/70">🔵 R</span>');
+            return `
+              <button type="button" data-slot="${item.slot}" data-id="${item.id}"
+                class="item-card ${active ? 'is-active' : ''} text-left p-3 rounded-2xl bg-slate-900/90 hover:bg-slate-800/90 border border-slate-700/80 cursor-pointer flex flex-col justify-between gap-2">
+                <div class="flex items-start justify-between gap-1.5">
+                  <span class="text-2xl leading-none">${item.icon}</span>
+                  ${active
+                    ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-400 text-slate-950 shrink-0">試穿中</span>'
+                    : rarBadge
+                  }
+                </div>
+                <div>
+                  <div class="text-sm font-extrabold text-white leading-snug">${item.name}</div>
+                  <div class="text-[11px] font-mono text-amber-200/80 mt-0.5">${slotLabels[item.slot]}・${item.cmds[0]}</div>
+                </div>
+              </button>
+            `;
+          }).join('');
+        }
+
         // Apply active category filter
         document.getElementById('sec-hat').classList.toggle('hidden', state.activeTab !== 'all' && state.activeTab !== 'hat');
         document.getElementById('sec-body').classList.toggle('hidden', state.activeTab !== 'all' && state.activeTab !== 'body');
         document.getElementById('sec-trail').classList.toggle('hidden', state.activeTab !== 'all' && state.activeTab !== 'trail');
+        document.getElementById('sec-gacha').classList.toggle('hidden', state.activeTab !== 'all' && state.activeTab !== 'gacha');
       }
 
       function renderEquippedSummary() {
-        const hatObj = SHOP_HATS.find(x => x.id === state.hat) || null;
-        const bodyObj = SHOP_BODIES.find(x => x.id === state.body) || null;
-        const trailObj = SHOP_TRAILS.find(x => x.id === state.trail) || null;
+        const hatObj = ALL_HATS.find(x => x.id === state.hat) || null;
+        const bodyObj = ALL_BODIES.find(x => x.id === state.body) || null;
+        const trailObj = ALL_TRAILS.find(x => x.id === state.trail) || null;
+        const hasGacha = Boolean((hatObj && hatObj.gacha) || (bodyObj && bodyObj.gacha) || (trailObj && trailObj.gacha));
         const total = (hatObj ? hatObj.price : 0) + (bodyObj ? bodyObj.price : 0) + (trailObj ? trailObj.price : 0);
 
         const badge = document.getElementById('total-cost-badge');
-        if (badge) badge.textContent = `合計 ${total} 🪙`;
+        if (badge) badge.textContent = hasGacha ? `商店 ${total} 🪙 + 🎰扭蛋` : `合計 ${total} 🪙`;
 
         const rows = [
           { label: '👑 頭部', obj: hatObj },
@@ -1938,7 +3102,7 @@
         }
         // 2. Back body (wings / cape)
         if (state.body) {
-          drawBodyOnBall(ctx, state.body, 'back', cx, cy, r);
+          drawBodyOnBall(ctx, state.body, 'back', cx, cy, r, nowMs, 0.4);
         }
         // 3. Ball body (plain color OR mock avatar OR user uploaded avatar)
         const baseColor = PALETTE[state.colorIdx % PALETTE.length] || '#f43f5e';
@@ -1961,19 +3125,20 @@
         }
         // 5. Front body (scarf / bowtie / cape clasp)
         if (state.body) {
-          drawBodyOnBall(ctx, state.body, 'front', cx, cy, r);
+          drawBodyOnBall(ctx, state.body, 'front', cx, cy, r, nowMs, 0.4);
         }
         // 6. Head accessory
         if (state.hat) {
-          drawHatOnBall(ctx, state.hat, cx, cy, r);
+          drawHatOnBall(ctx, state.hat, cx, cy, r, nowMs, 0.4);
         }
 
         // 7. Smart-lifted Viewer Nametag (exact same hatLift rules as live game!)
         const label = (state.viewerName || '觀眾球球').trim() || '觀眾球球';
         let hatLift = 0;
         if (state.hat) {
-          if (state.hat === 'ribbon') hatLift = 0;
+          if (state.hat === 'ribbon' || state.hat === 'g_cybervisor') hatLift = 0;
           else if (state.hat === 'wizard') hatLift = Math.round(r * 1.18);
+          else if (state.hat === 'g_moonhorn') hatLift = Math.round(r * 0.96);
           else if (state.hat === 'halo' || state.hat === 'crown' || state.hat === 'fox' || state.hat === 'sprout') hatLift = Math.round(r * 0.86);
           else hatLift = Math.round(r * 0.64);
         }
@@ -2040,9 +3205,9 @@
       });
 
       document.getElementById('btn-random').addEventListener('click', () => {
-        state.hat = SHOP_HATS[Math.floor(Math.random() * SHOP_HATS.length)].id;
-        state.body = SHOP_BODIES[Math.floor(Math.random() * SHOP_BODIES.length)].id;
-        state.trail = SHOP_TRAILS[Math.floor(Math.random() * SHOP_TRAILS.length)].id;
+        state.hat = ALL_HATS[Math.floor(Math.random() * ALL_HATS.length)].id;
+        state.body = ALL_BODIES[Math.floor(Math.random() * ALL_BODIES.length)].id;
+        state.trail = ALL_TRAILS[Math.floor(Math.random() * ALL_TRAILS.length)].id;
         state.colorIdx = Math.floor(Math.random() * PALETTE.length);
         renderAllUI();
         showToast('🎲 已隨機搭配一套新造型！');
@@ -2058,9 +3223,9 @@
 
       document.getElementById('btn-copy-all').addEventListener('click', () => {
         const cmds = [];
-        const h = SHOP_HATS.find(x => x.id === state.hat);
-        const b = SHOP_BODIES.find(x => x.id === state.body);
-        const tr = SHOP_TRAILS.find(x => x.id === state.trail);
+        const h = ALL_HATS.find(x => x.id === state.hat);
+        const b = ALL_BODIES.find(x => x.id === state.body);
+        const tr = ALL_TRAILS.find(x => x.id === state.trail);
         if (h) cmds.push(h.cmds[0]);
         if (b) cmds.push(b.cmds[0]);
         if (tr) cmds.push(tr.cmds[0]);
